@@ -1,0 +1,24 @@
+{
+  "id": "T6",
+  "creencias": {
+    "control": "ausente",
+    "recompensa": "ausente",
+    "pasividad": "ausente",
+    "sesgo_valorativo": "ausente",
+    "bucle_autofocalizado": "ausente"
+  },
+  "estructura_experiencia": {},
+  "patron_temporal": {
+    "forma": "bloque",
+    "inicio_periodo_adverso": 200,
+    "fin_periodo_adverso": 399,
+    "paso_de_medicion": [
+      800,
+      999
+    ],
+    "estado_recuperacion": {
+      "control": "ausente",
+      "recompensa": "ausente"
+    }
+  }
+}

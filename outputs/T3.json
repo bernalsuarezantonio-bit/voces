@@ -1,0 +1,53 @@
+{
+  "id": "T3",
+  "creencias": {
+    "control": "moderada",
+    "recompensa": "ausente",
+    "pasividad": "leve",
+    "sesgo_valorativo": "moderada",
+    "bucle_autofocalizado": "ausente"
+  },
+  "estructura_experiencia": {
+    "control": {
+      "esfuerzo_repetido": {
+        "n_intentos_en_periodo_adverso": 56
+      },
+      "desconexion_esfuerzo_resultado": {
+        "tasa_exito_pese_a_intentar_en_periodo_adverso": 0.0
+      },
+      "creencia_generalizada": {
+        "por_dominio_final": [
+          0.34,
+          0.217,
+          0.24
+        ],
+        "generalizado": true
+      }
+    }
+  },
+  "patron_temporal": {
+    "forma": "bloque",
+    "inicio_periodo_adverso": 200,
+    "fin_periodo_adverso": 399,
+    "paso_de_medicion": [
+      800,
+      999
+    ],
+    "estado_recuperacion": {
+      "control": "moderada",
+      "recompensa": "ausente"
+    }
+  },
+  "hechos_brutos_vs_sesgo": {
+    "hechos_brutos": {
+      "n_intentos_evaluados": 48,
+      "n_exitos_objetivos": 41,
+      "tasa_exito_objetiva": 0.854
+    },
+    "sesgo": {
+      "banda": "moderada",
+      "descuento_medio_sobre_exitos_objetivos": 0.478,
+      "n_exitos_objetivos_invertidos_por_el_sesgo": 0
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "T2",
+  "creencias": {
+    "control": "ausente",
+    "recompensa": "moderada",
+    "pasividad": "leve",
+    "sesgo_valorativo": "ausente",
+    "bucle_autofocalizado": "ausente"
+  },
+  "estructura_experiencia": {
+    "recompensa": {
+      "inventario_disponibilidad": {
+        "tasa_busqueda": 0.09,
+        "recompensa_ambiental_disponible": true
+      },
+      "valoracion": {
+        "nivel_final": 0.11
+      }
+    }
+  },
+  "patron_temporal": {
+    "forma": "bloque",
+    "inicio_periodo_adverso": 200,
+    "fin_periodo_adverso": 399,
+    "paso_de_medicion": [
+      800,
+      999
+    ],
+    "estado_recuperacion": {
+      "control": "ausente",
+      "recompensa": "moderada"
+    }
+  }
+}

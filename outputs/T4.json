@@ -1,0 +1,36 @@
+{
+  "id": "T4",
+  "creencias": {
+    "control": "ausente",
+    "recompensa": "ausente",
+    "pasividad": "ausente",
+    "sesgo_valorativo": "ausente",
+    "bucle_autofocalizado": "moderada"
+  },
+  "estructura_experiencia": {
+    "bucle_autofocalizado": {
+      "huecos_de_accion": {
+        "fraccion_pasos_sin_actuar_periodo_posterior": 0.091
+      },
+      "erosion_en_el_hueco": {
+        "delta_control_medio_por_paso": -0.000756
+      },
+      "foco": {
+        "afecta_control_no_afecta_recompensa": true
+      }
+    }
+  },
+  "patron_temporal": {
+    "forma": "bloque",
+    "inicio_periodo_adverso": 200,
+    "fin_periodo_adverso": 399,
+    "paso_de_medicion": [
+      800,
+      999
+    ],
+    "estado_recuperacion": {
+      "control": "ausente",
+      "recompensa": "ausente"
+    }
+  }
+}

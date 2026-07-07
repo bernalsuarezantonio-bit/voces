@@ -1,0 +1,14 @@
+{
+  "id": "T7",
+  "creencias": {
+    "control": "ausente",
+    "recompensa": "ausente",
+    "pasividad": "ausente",
+    "sesgo_valorativo": "ausente",
+    "bucle_autofocalizado": "ausente"
+  },
+  "estructura_experiencia": {},
+  "patron_temporal": {
+    "forma": "sin_periodo_adverso"
+  }
+}

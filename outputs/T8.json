@@ -1,0 +1,41 @@
+{
+  "id": "T8",
+  "creencias": {
+    "control": "severa",
+    "recompensa": "ausente",
+    "pasividad": "leve",
+    "sesgo_valorativo": "ausente",
+    "bucle_autofocalizado": "ausente"
+  },
+  "estructura_experiencia": {
+    "control": {
+      "esfuerzo_repetido": {
+        "n_intentos_en_periodo_adverso": 27
+      },
+      "desconexion_esfuerzo_resultado": {
+        "tasa_exito_pese_a_intentar_en_periodo_adverso": 0.0
+      },
+      "creencia_generalizada": {
+        "por_dominio_final": [
+          0.069,
+          0.038,
+          0.165
+        ],
+        "generalizado": true
+      }
+    }
+  },
+  "patron_temporal": {
+    "forma": "bloque",
+    "inicio_periodo_adverso": 200,
+    "fin_periodo_adverso": 399,
+    "paso_de_medicion": [
+      580,
+      629
+    ],
+    "estado_recuperacion": {
+      "control": "severa",
+      "recompensa": "ausente"
+    }
+  }
+}

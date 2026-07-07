@@ -1,0 +1,125 @@
+{
+  "T1": {
+    "mecanismo": "seligman",
+    "semilla": 7,
+    "params": {},
+    "medida": "estandar_ultimo_tercio_periodo_posterior",
+    "detalle_medida": null,
+    "C_final": 0.2239,
+    "R_final": 0.8418,
+    "dimensiones_crudas": {
+      "anhedonia": 0.0354,
+      "desesperanza": 0.7761,
+      "pasividad": 0.5433,
+      "negatividad": 0.0
+    }
+  },
+  "T2": {
+    "mecanismo": "lewinsohn",
+    "semilla": 7,
+    "params": {},
+    "medida": "estandar_ultimo_tercio_periodo_posterior",
+    "detalle_medida": null,
+    "C_final": 0.8542,
+    "R_final": 0.1103,
+    "dimensiones_crudas": {
+      "anhedonia": 0.76,
+      "desesperanza": 0.1458,
+      "pasividad": 0.5433,
+      "negatividad": 0.0
+    }
+  },
+  "T3": {
+    "mecanismo": "beck",
+    "semilla": 7,
+    "params": {},
+    "medida": "estandar_ultimo_tercio_periodo_posterior",
+    "detalle_medida": null,
+    "C_final": 0.2532,
+    "R_final": 0.7918,
+    "dimensiones_crudas": {
+      "anhedonia": 0.0527,
+      "desesperanza": 0.7468,
+      "pasividad": 0.5225,
+      "negatividad": 0.682
+    }
+  },
+  "T4": {
+    "mecanismo": "rumiacion",
+    "semilla": 7,
+    "params": {},
+    "medida": "estandar_ultimo_tercio_periodo_posterior",
+    "detalle_medida": null,
+    "C_final": 0.8233,
+    "R_final": 0.7866,
+    "dimensiones_crudas": {
+      "anhedonia": 0.1757,
+      "desesperanza": 0.1767,
+      "pasividad": 0.2775,
+      "negatividad": 0.0
+    }
+  },
+  "T5": {
+    "mecanismo": "beck+rumiacion",
+    "semilla": 7,
+    "params": {},
+    "medida": "estandar_ultimo_tercio_periodo_posterior",
+    "detalle_medida": null,
+    "C_final": 0.1694,
+    "R_final": 0.8277,
+    "dimensiones_crudas": {
+      "anhedonia": 0.0292,
+      "desesperanza": 0.8306,
+      "pasividad": 0.5483,
+      "negatividad": 0.659
+    }
+  },
+  "T6": {
+    "mecanismo": "null",
+    "semilla": 7,
+    "params": {},
+    "medida": "estandar_ultimo_tercio_periodo_posterior",
+    "detalle_medida": null,
+    "C_final": 0.8103,
+    "R_final": 0.806,
+    "dimensiones_crudas": {
+      "anhedonia": 0.1572,
+      "desesperanza": 0.1897,
+      "pasividad": 0.1292,
+      "negatividad": 0.0
+    }
+  },
+  "T7": {
+    "mecanismo": "null",
+    "semilla": 7,
+    "params": {},
+    "medida": "estandar_ultimo_tercio_periodo_posterior",
+    "detalle_medida": null,
+    "C_final": 0.8343,
+    "R_final": 0.8639,
+    "dimensiones_crudas": {
+      "anhedonia": 0.1135,
+      "desesperanza": 0.1657,
+      "pasividad": 0.0392,
+      "negatividad": 0.0
+    }
+  },
+  "T8": {
+    "mecanismo": "seligman",
+    "semilla": 6,
+    "params": {},
+    "medida": "custom",
+    "detalle_medida": {
+      "t_prueba": 205,
+      "ventana": 50
+    },
+    "C_final": 0.0909,
+    "R_final": 0.7745,
+    "dimensiones_crudas": {
+      "anhedonia": 0.0205,
+      "desesperanza": 0.9091,
+      "pasividad": 0.49,
+      "negatividad": 0.0
+    }
+  }
+}
