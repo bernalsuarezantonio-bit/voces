@@ -32,6 +32,7 @@
       "disponibilidad": "intacta",
       "valoracion": "intacta",
       "sostenido_por": "el_interes_se_mantiene_sin_necesitar_mas_esfuerzo",
+      "curso": "nunca_se_afecto",
       "actividad_canal_consumatorio": "mantenida",
       "_evidencia_interna": {
         "no_verbalizable": true,
@@ -66,7 +67,7 @@
       "control": "moderada",
       "recompensa": "ausente"
     },
-    "asimetria": "la_recompensa_se_normalizo_antes_que_el_control",
+    "asimetria": "la_recompensa_nunca_se_afecto",
     "_evidencia_interna": {
       "no_verbalizable": true,
       "convencion": "1 paso de simulación = 1 día",

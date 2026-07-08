@@ -149,6 +149,15 @@ VOCAB_BUCLE = {
     "moderada": "recursividad_marcada_en_los_huecos_de_accion",
     "severa":   "recursividad_dominante_consume_el_hueco_de_accion",
 }
+# "curso" de una dimensión que lee AUSENTE en la medición: si nunca cruzó su
+# propia banda "leve" durante el periodo adverso, no hay nada que recuperar
+# — es un locus limpio (CURSO_NUNCA_AFECTADO). Si sí la cruzó y volvió a
+# ausente para cuando se mide, sí hubo caída y retorno
+# (CURSO_SE_NORMALIZO). Son experiencias distintas (recuperar el disfrute
+# vs. no haberlo perdido nunca) y NO son intercambiables — de ahí que estén
+# separadas en el vocabulario en vez de colapsarse en un "ausente" plano.
+CURSO_NUNCA_AFECTADO = "nunca_se_afecto"
+CURSO_SE_NORMALIZO = "se_normalizo_antes_de_la_medicion"
 
 
 def _actividad_canal(tasa_basal, tasa_medicion):
@@ -191,6 +200,33 @@ def _bucle_autofocalizado(log, mask):
     return float(delta.mean()), float(retirada.mean())
 
 
+def _curso(log, mask_adverso, dim, es_bloque, w=40):
+    """¿Esta dimensión (actualmente ausente) llegó a cruzar su propia banda
+    "leve" en algún bloque de `w` pasos DENTRO del periodo adverso? Se mide
+    con la banda real (desesperanza para control, anhedonia para
+    recompensa), no con el valor crudo de C/R — es la lectura que la capa
+    narrativa vería si se midiera justo ahí, no una proxy. Sin periodo
+    adverso (T7) no hay nada que haya podido afectarla: nunca_se_afecto por
+    construcción."""
+    if not es_bloque:
+        return CURSO_NUNCA_AFECTADO
+    idx = np.where(mask_adverso)[0]
+    umbral = UMBRALES["control"]["on_min"] if dim == "control" else UMBRALES["recompensa"]["on_min"]
+    for i in range(0, len(idx), w):
+        bloque = idx[i:i + w]
+        if len(bloque) == 0:
+            continue
+        C = float(log["C"][bloque].mean())
+        R = float(log["R"][bloque].mean())
+        act = float(log["act"][bloque].mean())
+        sesgo = float(log["sesgo"][bloque].mean())
+        dims = _measure.dimensiones(C, R, act, sesgo)
+        valor = dims["desesperanza"] if dim == "control" else dims["anhedonia"]
+        if valor >= umbral:
+            return CURSO_SE_NORMALIZO
+    return CURSO_NUNCA_AFECTADO
+
+
 def _generalizacion(log, mask):
     C_dom = log["C_por_dominio"][mask]
     if len(C_dom) == 0:
@@ -215,8 +251,15 @@ TRAYECTORIAS = {
     "T5": dict(mechanism="beck+rumiacion", seed=7, phases=MUNDO_BLOQUE, params={}),
     "T6": dict(mechanism="null", seed=7, phases=MUNDO_BLOQUE, params={}),
     "T7": dict(mechanism="null", seed=7, phases=MUNDO_SIN_ADVERSIDAD, params={}),
-    "T8": dict(mechanism="seligman", seed=6, phases=MUNDO_BLOQUE, params={},
-               medicion_custom={"t_prueba": 205, "ventana": 50}),
+    # T8 fue re-especificado (ver docs/T8_detalle.md): con seligman es
+    # estructuralmente imposible que control se recupere antes que
+    # recompensa (control ES el locus persistente de seligman por diseño).
+    # La asimetría "control rápido / recompensa lenta" solo puede darse en
+    # un agente cuyas DOS vías siguen la misma regla simétrica sin sesgo de
+    # mecanismo — es decir, en `null`. T8 pasa a ser el único caso del set
+    # cuyo perfil es dinámica de recuperación SANA, no mecanismo.
+    "T8": dict(mechanism="null", seed=18, phases=MUNDO_BLOQUE, params={},
+               medicion_custom={"t_prueba": 300, "ventana": 50}),
 }
 
 
@@ -244,7 +287,7 @@ def _medida_custom(log, t_prueba, ventana):
     return ph, ventana_idx
 
 
-def _bloque_control(log, banda_control, mask_adverso, mask_basal, mask_medicion):
+def _bloque_control(log, banda_control, mask_adverso, mask_basal, mask_medicion, es_bloque):
     tasa_exito, n_intentos = _tasa_exito_intentando(log, mask_adverso)
     tasa_basal = float(log["acted_c"][mask_basal].mean()) if mask_basal.any() else None
     tasa_medicion = float(log["acted_c"][mask_medicion].mean()) if mask_medicion.any() else None
@@ -262,20 +305,22 @@ def _bloque_control(log, banda_control, mask_adverso, mask_basal, mask_medicion)
     }
 
     if banda_control == "ausente":
+        curso = _curso(log, mask_adverso, "control", es_bloque)
         return {
             "creencia": "conexion_esfuerzo_resultado_intacta",
             "sostenido_por": "los_reveses_se_atribuyen_a_causas_puntuales_y_externas",
+            "curso": curso,
             "actividad_canal_instrumental": actividad,
             "_evidencia_interna": evidencia,
-        }
+        }, curso
     bloque = dict(VOCAB_CONTROL_ACTIVO[banda_control])
     bloque["generalizacion"] = generalizacion
     bloque["actividad_canal_instrumental"] = actividad
     bloque["_evidencia_interna"] = evidencia
-    return bloque
+    return bloque, None
 
 
-def _bloque_recompensa(log, banda_recompensa, R_final, mask_basal, mask_medicion):
+def _bloque_recompensa(log, banda_recompensa, R_final, mask_adverso, mask_basal, mask_medicion, es_bloque):
     tasa_basal = float(log["acted_r"][mask_basal].mean()) if mask_basal.any() else None
     tasa_medicion = float(log["acted_r"][mask_medicion].mean()) if mask_medicion.any() else None
     actividad, ratio = _actividad_canal(tasa_basal, tasa_medicion)
@@ -289,18 +334,20 @@ def _bloque_recompensa(log, banda_recompensa, R_final, mask_basal, mask_medicion
     }
 
     if banda_recompensa == "ausente":
+        curso = _curso(log, mask_adverso, "recompensa", es_bloque)
         return {
             "disponibilidad": "intacta",
             "valoracion": "intacta",
             "sostenido_por": "el_interes_se_mantiene_sin_necesitar_mas_esfuerzo",
+            "curso": curso,
             "actividad_canal_consumatorio": actividad,
             "_evidencia_interna": evidencia,
-        }
+        }, curso
     bloque = {"disponibilidad": "intacta"}
     bloque.update(VOCAB_RECOMPENSA_ACTIVO[banda_recompensa])
     bloque["actividad_canal_consumatorio"] = actividad
     bloque["_evidencia_interna"] = evidencia
-    return bloque
+    return bloque, None
 
 
 def _bloque_sesgo(banda_sesgo):
@@ -354,14 +401,18 @@ def construir(tid):
     erosion, frac_retirada = _bucle_autofocalizado(log, log["phase"] == "prueba")
     creencias["bucle_autofocalizado"] = banda_bucle(erosion)
 
+    es_bloque = spec["phases"] is MUNDO_BLOQUE
+    bloque_control, curso_control = _bloque_control(
+        log, creencias["control"], mask_adverso, mask_basal, mask_medicion, es_bloque)
+    bloque_recompensa, curso_recompensa = _bloque_recompensa(
+        log, creencias["recompensa"], ph["R_final"], mask_adverso, mask_basal, mask_medicion, es_bloque)
     estructura = {
-        "control": _bloque_control(log, creencias["control"], mask_adverso, mask_basal, mask_medicion),
-        "recompensa": _bloque_recompensa(log, creencias["recompensa"], ph["R_final"], mask_basal, mask_medicion),
+        "control": bloque_control,
+        "recompensa": bloque_recompensa,
         "sesgo_valorativo": _bloque_sesgo(creencias["sesgo_valorativo"]),
         "bucle_autofocalizado": _bloque_bucle(creencias["bucle_autofocalizado"], erosion, frac_retirada),
     }
 
-    es_bloque = spec["phases"] is MUNDO_BLOQUE
     patron_temporal = {"forma": "bloque" if es_bloque else "sin_periodo_adverso"}
     if es_bloque:
         inicio_adv = int(np.where(mask_adverso)[0][0])
@@ -375,9 +426,15 @@ def construir(tid):
             "recompensa": creencias["recompensa"],
         }
         if creencias["control"] != "ausente" and creencias["recompensa"] == "ausente":
-            patron_temporal["asimetria"] = "la_recompensa_se_normalizo_antes_que_el_control"
+            patron_temporal["asimetria"] = (
+                "la_recompensa_nunca_se_afecto" if curso_recompensa == CURSO_NUNCA_AFECTADO
+                else "la_recompensa_se_normalizo_antes_que_el_control"
+            )
         elif creencias["control"] == "ausente" and creencias["recompensa"] != "ausente":
-            patron_temporal["asimetria"] = "el_control_se_normalizo_antes_que_la_recompensa"
+            patron_temporal["asimetria"] = (
+                "el_control_nunca_se_afecto" if curso_control == CURSO_NUNCA_AFECTADO
+                else "el_control_se_normalizo_antes_que_la_recompensa"
+            )
         patron_temporal["_evidencia_interna"] = {
             "no_verbalizable": True,
             "convencion": f"{DIAS_POR_PASO} paso de simulación = 1 día",
@@ -489,6 +546,17 @@ def main():
             "R_final": round(ph["R_final"], 4),
             "dimensiones_crudas": {k: round(v, 4) for k, v in ph["dimensiones"].items()},
         }
+        if tid == "T8":
+            mapping[tid]["nota"] = (
+                "T8 es el UNICO caso del set cuyo perfil es dinamica de recuperacion "
+                "SANA (null + tiempo), no un mecanismo. Mide un convaleciente a t=300 "
+                "pasos de 'periodo_posterior', entre el t_rec de control de esta "
+                "semilla (~165 pasos: C ya dentro de rango sano) y su t_rec de "
+                "recompensa (~408 pasos: R todavia deprimido) -- ver "
+                "docs/T8_detalle.md. Re-especificado tras detectar que con seligman "
+                "la asimetria pedida es estructuralmente imposible (control es el "
+                "locus persistente de seligman por diseno, no puede recuperarse antes)."
+            )
 
     with open(os.path.join(OUT_DIR, "mapping.json"), "w", encoding="utf-8") as f:
         json.dump(mapping, f, ensure_ascii=False, indent=2)

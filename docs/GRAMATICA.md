@@ -281,7 +281,9 @@ Rama activa (banda leve/moderada/severa) — `VOCAB_CONTROL_ACTIVO`:
 | severa | renuncia_anticipatoria | retirado_del_intento | desconectada |
 
 Rama sana (banda ausente): `creencia: conexion_esfuerzo_resultado_intacta`,
-`sostenido_por: los_reveses_se_atribuyen_a_causas_puntuales_y_externas`.
+`sostenido_por: los_reveses_se_atribuyen_a_causas_puntuales_y_externas`,
+`curso` ∈ {nunca_se_afecto, se_normalizo_antes_de_la_medicion} — ver más
+abajo, sección "`curso`".
 
 En ambas ramas, además: `generalizacion` (solo rama activa) ∈
 {generalizado_a_todas_las_areas, localizado_en_algunas_areas}, y
@@ -299,7 +301,8 @@ Rama activa — `VOCAB_RECOMPENSA_ACTIVO`:
 | severa | abandonada | extraneza_tambien_ausente |
 
 Rama sana: `disponibilidad: intacta`, `valoracion: intacta`,
-`sostenido_por: el_interes_se_mantiene_sin_necesitar_mas_esfuerzo`.
+`sostenido_por: el_interes_se_mantiene_sin_necesitar_mas_esfuerzo`, `curso`
+∈ {nunca_se_afecto, se_normalizo_antes_de_la_medicion} — ver más abajo.
 `disponibilidad: intacta` aparece SIEMPRE (en las dos ramas): el mundo de
 este piloto no modela privación de recompensa, solo pérdida de valoración —
 distinción central de G2. `actividad_canal_consumatorio` ∈ {mantenida,
@@ -367,15 +370,55 @@ el mundo bloque estándar del piloto (adverso = 200 pasos, medición =
 últimos 200 de 600), el segundo campo da "un año y medio" — refleja que
 `measure.phenotype` (motor madre) mide bien entrada la ventana limpia
 W_clean=600, no inmediatamente tras el final de la adversidad. T8, que mide
-antes (paso 205 de "periodo_posterior" en vez del último tercio), da en
-cambio "unos 7 meses" — la diferencia entre ambos campos ES la ventana de
+antes (paso 300 de "periodo_posterior" en vez del último tercio), da en
+cambio "unos 10 meses" — la diferencia entre ambos campos ES la ventana de
 medición distinta, traducida a tiempo humano en vez de a números de paso
 (ver `docs/T8_detalle.md`).
 
-Cuando ambas dimensiones de recuperación (`control`, `recompensa`) tienen
-bandas distintas de "ausente"/"no ausente" entre sí, `patron_temporal`
-añade `asimetria` ∈ {la_recompensa_se_normalizo_antes_que_el_control,
-el_control_se_normalizo_antes_que_la_recompensa} — el eje central de T8 (ver
-`docs/T8_detalle.md`), pero que puede aparecer en cualquier trayectoria
-donde se dé esa disociación (p. ej. T1, medido más tarde, con el mismo
-patrón).
+### `curso`: nunca_se_afecto vs. se_normalizo_antes_de_la_medicion
+
+Cuando `control` o `recompensa` leen "ausente" en la medición,
+`estructura_experiencia` (bloque sano de esa dimensión) añade `curso` ∈
+{nunca_se_afecto, se_normalizo_antes_de_la_medicion}. NO son
+intercambiables: "recuperar el disfrute" y "no haberlo perdido nunca" son
+experiencias distintas, y colapsarlas en un "ausente" plano borraba esa
+diferencia (corrección de vocabulario tras inspección de T1).
+
+Se decide empíricamente, no por mecanismo: ¿esta dimensión, leída con su
+banda real (no con el valor crudo de C/R), llegó a cruzar su propia banda
+"leve" en ALGÚN bloque de pasos dentro de "periodo_adverso"? Si nunca la
+cruzó, `nunca_se_afecto`; si la cruzó y volvió a "ausente" para cuando se
+mide, `se_normalizo_antes_de_la_medicion`. Sin periodo adverso (T7),
+`nunca_se_afecto` por construcción — no hay nada que haya podido afectarla.
+
+Hallazgo al calcularlo sobre las 8 trayectorias reales (`src/extractor.py::
+_curso`): `control` SIEMPRE cruza su banda "leve" durante el periodo adverso
+en el mundo bloque, en las 8 — el canal instrumental se resiente en
+cualquier mecanismo cuando el mundo deja de responder, locus o no. `recompensa`
+en cambio NUNCA la cruza DURANTE el periodo adverso en ninguna trayectoria
+donde luego lee "ausente" — no porque R no se mueva (de hecho cae en picado,
+`R` mínimo ≈0.07–0.09 en adversidad en las 8), sino porque `anhedonia =
+(1−R)·C` exige control relativamente intacto para registrar ("una R baja
+arrastrada por la pasividad no cuenta como anhedonia", `measure.py`), y
+durante el periodo adverso C TAMBIÉN está cayendo — se enmascaran mutuamente.
+Por eso T1 (locus=control puro) lee `la_recompensa_nunca_se_afecto`: no es
+que R no se moviera (si se movió, y mucho), es que el fenotipo de recompensa
+nunca llegó a hacerse visible en ningún punto de la trayectoria — muy
+distinto del "se recuperó" que sugería la redacción anterior.
+
+### `asimetria`
+
+Cuando `control` y `recompensa` tienen bandas distintas de "ausente"/"no
+ausente" entre sí, `patron_temporal` añade `asimetria`, construida a partir
+de `curso` de la dimensión que SÍ lee "ausente" (para no repetir la lógica
+en dos sitios) ∈ {la_recompensa_nunca_se_afecto,
+la_recompensa_se_normalizo_antes_que_el_control, el_control_nunca_se_afecto,
+el_control_se_normalizo_antes_que_la_recompensa}. El eje central de T8 (ver
+`docs/T8_detalle.md`, único caso del set con `el_control_se_normalizo_antes_
+que_la_recompensa` — el "convaleciente": recuperó primero lo instrumental,
+la capacidad hedónica todavía rezagada), pero el campo puede aparecer en
+cualquier trayectoria con esa disociación — p. ej. T1/T3/T5 (mecanismo con
+locus en control puro: `la_recompensa_nunca_se_afecto`) o T2 (locus en
+recompensa: `el_control_se_normalizo_antes_que_la_recompensa`, porque C SÍ
+se resintió durante la adversidad aunque no sea el locus del mecanismo, y
+para la medición ya se había normalizado).

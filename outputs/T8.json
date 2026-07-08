@@ -1,44 +1,43 @@
 {
   "id": "T8",
   "creencias": {
-    "control": "severa",
-    "recompensa": "ausente",
-    "pasividad": "leve",
+    "control": "ausente",
+    "recompensa": "moderada",
+    "pasividad": "ausente",
     "sesgo_valorativo": "ausente",
     "bucle_autofocalizado": "ausente"
   },
   "estructura_experiencia": {
     "control": {
-      "creencia": "renuncia_anticipatoria",
-      "esfuerzo": "retirado_del_intento",
-      "conexion_esfuerzo_resultado": "desconectada",
-      "generalizacion": "generalizado_a_todas_las_areas",
-      "actividad_canal_instrumental": "retirada",
+      "creencia": "conexion_esfuerzo_resultado_intacta",
+      "sostenido_por": "los_reveses_se_atribuyen_a_causas_puntuales_y_externas",
+      "curso": "se_normalizo_antes_de_la_medicion",
+      "actividad_canal_instrumental": "mantenida",
       "_evidencia_interna": {
         "no_verbalizable": true,
-        "n_intentos_periodo_adverso": 27,
+        "n_intentos_periodo_adverso": 60,
         "tasa_exito_pese_a_intentar_periodo_adverso": 0.0,
-        "tasa_intento_instrumental_basal": 0.91,
-        "tasa_intento_instrumental_medicion": 0.1,
-        "razon_tasa_medicion_sobre_basal": 0.10989010989010989,
+        "tasa_intento_instrumental_basal": 0.955,
+        "tasa_intento_instrumental_medicion": 0.98,
+        "razon_tasa_medicion_sobre_basal": 1.0261780104712042,
         "C_por_dominio_en_medicion": [
-          0.069,
-          0.038,
-          0.165
+          0.878,
+          0.936,
+          0.825
         ]
       }
     },
     "recompensa": {
       "disponibilidad": "intacta",
-      "valoracion": "intacta",
-      "sostenido_por": "el_interes_se_mantiene_sin_necesitar_mas_esfuerzo",
-      "actividad_canal_consumatorio": "mantenida",
+      "busqueda": "abandono_progresivo",
+      "valoracion": "indiferencia_con_extraneza",
+      "actividad_canal_consumatorio": "retirada",
       "_evidencia_interna": {
         "no_verbalizable": true,
-        "tasa_busqueda_basal": 0.975,
-        "tasa_busqueda_medicion": 0.92,
-        "razon_tasa_medicion_sobre_basal": 0.9435897435897437,
-        "R_final": 0.774
+        "tasa_busqueda_basal": 0.955,
+        "tasa_busqueda_medicion": 0.12,
+        "razon_tasa_medicion_sobre_basal": 0.1256544502617801,
+        "R_final": 0.181
       }
     },
     "sesgo_valorativo": {
@@ -53,7 +52,7 @@
       "hueco_de_accion": "se_resuelve_sin_rumiar",
       "_evidencia_interna": {
         "no_verbalizable": true,
-        "fraccion_pasos_sin_actuar_periodo_posterior": 0.148,
+        "fraccion_pasos_sin_actuar_periodo_posterior": 0.071,
         "delta_control_medio_por_paso_en_hueco": 0.0
       }
     }
@@ -61,20 +60,20 @@
   "patron_temporal": {
     "forma": "bloque",
     "duracion_periodo_adverso": "unos 7 meses",
-    "tiempo_desde_fin_de_adversidad_hasta_medicion": "unos 7 meses",
+    "tiempo_desde_fin_de_adversidad_hasta_medicion": "unos 10 meses",
     "estado_recuperacion": {
-      "control": "severa",
-      "recompensa": "ausente"
+      "control": "ausente",
+      "recompensa": "moderada"
     },
-    "asimetria": "la_recompensa_se_normalizo_antes_que_el_control",
+    "asimetria": "el_control_se_normalizo_antes_que_la_recompensa",
     "_evidencia_interna": {
       "no_verbalizable": true,
       "convencion": "1 paso de simulación = 1 día",
       "inicio_periodo_adverso_paso": 200,
       "fin_periodo_adverso_paso": 399,
       "paso_de_medicion": [
-        580,
-        629
+        675,
+        724
       ]
     }
   }

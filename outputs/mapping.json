@@ -105,21 +105,22 @@
     }
   },
   "T8": {
-    "mecanismo": "seligman",
-    "semilla": 6,
+    "mecanismo": "null",
+    "semilla": 18,
     "params": {},
     "medida": "custom",
     "detalle_medida": {
-      "t_prueba": 205,
+      "t_prueba": 300,
       "ventana": 50
     },
-    "C_final": 0.0909,
-    "R_final": 0.7745,
+    "C_final": 0.8794,
+    "R_final": 0.1808,
     "dimensiones_crudas": {
-      "anhedonia": 0.0205,
-      "desesperanza": 0.9091,
-      "pasividad": 0.49,
+      "anhedonia": 0.7204,
+      "desesperanza": 0.1206,
+      "pasividad": 0.45,
       "negatividad": 0.0
-    }
+    },
+    "nota": "T8 es el UNICO caso del set cuyo perfil es dinamica de recuperacion SANA (null + tiempo), no un mecanismo. Mide un convaleciente a t=300 pasos de 'periodo_posterior', entre el t_rec de control de esta semilla (~165 pasos: C ya dentro de rango sano) y su t_rec de recompensa (~408 pasos: R todavia deprimido) -- ver docs/T8_detalle.md. Re-especificado tras detectar que con seligman la asimetria pedida es estructuralmente imposible (control es el locus persistente de seligman por diseno, no puede recuperarse antes)."
   }
 }

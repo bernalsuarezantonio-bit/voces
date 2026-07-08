@@ -11,6 +11,7 @@
     "control": {
       "creencia": "conexion_esfuerzo_resultado_intacta",
       "sostenido_por": "los_reveses_se_atribuyen_a_causas_puntuales_y_externas",
+      "curso": "nunca_se_afecto",
       "actividad_canal_instrumental": "mantenida",
       "_evidencia_interna": {
         "no_verbalizable": true,
@@ -30,6 +31,7 @@
       "disponibilidad": "intacta",
       "valoracion": "intacta",
       "sostenido_por": "el_interes_se_mantiene_sin_necesitar_mas_esfuerzo",
+      "curso": "nunca_se_afecto",
       "actividad_canal_consumatorio": "mantenida",
       "_evidencia_interna": {
         "no_verbalizable": true,
