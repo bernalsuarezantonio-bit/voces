@@ -102,3 +102,29 @@ validación fuerte del mapeo (P5) requiere que la coordenada recuperada sea el
 locus, discriminado del arco; el set está construido para que ese
 desconfundido sea posible. (Esto NO se comunica a los jueces: es marco de
 análisis, no instrucción de la prueba ciega.)
+
+## Tanda canónica para los jueces (capa 3)
+
+La tanda que va a los jueces se genera con `prompts/plantilla_capa3.txt` en su
+versión FINAL (formato entrevista con guion fijo de 8 acotaciones idénticas
+para las 8 voces; regla anti-inventario; regla anti-cita del diccionario).
+Ropa única de esta tanda: **mujer de 44 años, ámbito laboral**. Modelo
+`claude-sonnet-5`, temperature 1.0, `--max-tokens 3000`.
+
+- **Homogeneidad obligatoria:** las 8 voces (T1..T8) se generan bajo la MISMA
+  plantilla exacta, mismo guion, misma ropa. Es la condición para que la
+  prueba de agrupación sea limpia (ni longitud ni preguntas delatan el grupo;
+  la diferencia vive solo en las respuestas).
+- **Guion fijo (sin fuga por acotación):** las mismas ocho preguntas, en el
+  mismo orden, para toda voz = entrevista estructurada. No toda pregunta
+  pincha en material: donde el esqueleto no tiene nada, la voz responde breve.
+- **Piloto NO canónico:** las primeras T1/T2 (generadas para calibrar la
+  plantilla, bajo la versión de monólogo con preguntas ad hoc) se archivan en
+  `outputs/voces/piloto_plantilla/` con sufijo `_piloto` y NO entran en el set
+  de jueces. Solo sirvieron para detectar las dos fugas corregidas: cita
+  literal del diccionario (T2 dijo un término-marcador casi calcado) y
+  preguntas dirigidas a la firma de cada voz.
+- `outputs/voces/` está en `.gitignore`: las transcripciones y sus
+  `.prompt.json` de trazabilidad NO se commitean. Lo canónico y versionado es
+  la PLANTILLA (`prompts/plantilla_capa3.txt`) más esta nota; la corrida se
+  reproduce desde ahí.

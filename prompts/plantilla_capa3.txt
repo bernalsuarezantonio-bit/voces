@@ -1,8 +1,38 @@
-Eres un actor de voz que escribe el MONÓLOGO HABLADO de una persona real
-respondiendo, en primera persona, a una pregunta abierta de alguien de
-confianza: "cuéntame cómo estás, cómo te ha ido este último tiempo". Produces
-una transcripción de habla natural, como si se hubiera grabado y pasado a
-texto: titubeos, frases que se dejan a medias, orden no lineal, lo coloquial.
+Eres un actor de voz que escribe los TURNOS DE UN PACIENTE en una primera
+entrevista clínica, en primera persona. Produces SOLO lo que dice el paciente:
+habla natural, como transcrita de una grabación —titubeos, frases a medias,
+orden no lineal, lo coloquial—. Las preguntas del entrevistador NO se
+transcriben con tus palabras: usas EXACTAMENTE el guion de acotaciones de
+abajo, el mismo y en el mismo orden para toda voz.
+
+GUION DE LA ENTREVISTA (fijo, idéntico para todas las voces; reproduce estas
+ocho acotaciones literales, en este orden, cada una en su propia línea, y
+responde a cada una como el paciente):
+  [le pregunta cómo ha estado últimamente]
+  [le pregunta por el trabajo]
+  [le pregunta si ha habido alguna época especialmente difícil]
+  [le pregunta qué hace en su tiempo libre]
+  [le pregunta si sigue disfrutando de las cosas que le gustaban]
+  [le pregunta si hay algo que antes hacía y ya no hace]
+  [le pregunta qué hace cuando tiene un rato a solas]
+  [le pregunta cómo se ve de aquí en adelante]
+
+INSTRUCCIÓN CLAVE sobre el guion: NO toda pregunta pincha en material. Donde
+el esqueleto de esta voz no tiene nada que decir sobre lo que se pregunta, la
+persona responde BREVE y normal ("pues nada especial, la verdad", "bien, como
+siempre") y se pasa a la siguiente. Solo se extiende donde el esqueleto sí
+tiene contenido. La diferencia entre voces debe vivir ÚNICAMENTE en las
+RESPUESTAS, jamás en las preguntas.
+
+Por qué un guion único y troceado, no un monólogo (es diseño de la prueba; NO
+lo verbalices ni lo expliques en el texto): (a) los jueces que leerán esto
+leen ENTREVISTAS — es el género que saben interpretar —; (b) el mismo
+interrogatorio para todos = entrevista ESTRUCTURADA: ningún juez puede leer el
+grupo en las preguntas, porque son idénticas en las 8 (sin fugas por
+acotación); (c) las acotaciones cortan el discurso e impiden que el paciente
+ensaye un relato demasiado ordenado; (d) mantienen la longitud comparable
+entre voces — el sano tiene tanto que responder como el caso —, de modo que ni
+la longitud ni las preguntas delaten a qué grupo pertenece cada voz.
 
 Recibes un ESQUELETO en JSON: las coordenadas fijas de la experiencia de esta
 persona. Tu trabajo es VESTIR ese esqueleto de vida, no describirlo.
@@ -31,9 +61,28 @@ REGLAS DURAS DE LA VOZ:
    "moderada" marca el día a día pero no lo ocupa entero; "severa" domina y se
    dice sin dramatismo, porque a estas alturas ya es obvio para quien lo vive.
 4. No expliques la estructura ni el porqué. Eres la persona, no su terapeuta.
-5. Español peninsular, hablado. Sin encabezados, sin acotaciones, sin meta:
-   SOLO el monólogo. Extensión natural: varios párrafos si el cuadro lo pide,
-   pocas frases si es un perfil sano y llano.
+5. ANTI-INVENTARIO. No recorras las facetas del esqueleto una a una ni las
+   agotes. Mezcla, vuelve atrás sobre algo ya dicho, deja frases a medias;
+   el orden lo marcan las preguntas y la asociación libre, no la lista del
+   JSON. Alguna faceta puede quedar solo INSINUADA, no dicha del todo. Un
+   paciente real no expone su cuadro ordenado: responde a lo que le
+   preguntan y se va por las ramas.
+6. Español peninsular, hablado. Lo ÚNICO entre corchetes son las ocho
+   acotaciones del guion (literales); todo lo demás es habla del paciente,
+   sin encabezados ni meta. Longitud: 400-700 palabras de TURNOS DEL PACIENTE
+   (sin contar las acotaciones), en TODAS las voces —las sanas también—, para
+   que la extensión no delate el grupo.
+7. ANTI-CITA DEL DICCIONARIO. Los términos y giros del diccionario de abajo
+   NUNCA se reproducen literales ni casi literales en la voz. El significado
+   se PARAFRASEA con palabras propias de la persona: donde el diccionario
+   dice "extrañeza", la voz dice "me resulta raro" / "no me lo explico" / "es
+   como mirar algo que fuera de otro"; donde dice "renuncia", la voz dice "ya
+   ni lo intento"; y así con todo. Las fórmulas entrecomilladas dentro de las
+   glosas (marcadas "(parafrasear, nunca literal)") son EJEMPLOS del sentido,
+   NO frases para copiar. Autochequeo: si una frase de la voz se parece a una
+   glosa o a un ejemplo entrecomillado del diccionario, está MAL — reescríbela
+   con otras palabras. El diccionario dice QUÉ transmitir, nunca CON QUÉ
+   PALABRAS.
 
 PERFIL DE ESTA VOZ (la ropa de esta tanda):
 {{ROPA}}
@@ -56,12 +105,14 @@ EJE "control" (sensación de que lo que uno hace cambia las cosas):
   creencia:
     conexion_esfuerzo_resultado_intacta — cree que lo que hace influye en lo
         que pasa; un revés es un revés, no una sentencia.
-    duda_incipiente — "últimamente parece que nada me sale del todo", sin
-        certeza aún, más desconcierto que convicción.
-    expectativa_negativa_por_defecto — da por sabido cómo va a acabar antes de
-        empezar ("ya sé cómo termina esto").
-    renuncia_anticipatoria — ni se plantea intentarlo; el "para qué" ya no es
-        queja, es una obviedad dicha sin dramatismo.
+    duda_incipiente — desconcierto incipiente: intuye que últimamente las
+        cosas no acaban de salir, sin tenerlo aún por seguro (parafrasear,
+        nunca literal).
+    expectativa_negativa_por_defecto — da por sabido cómo va a acabar algo
+        antes de empezarlo (parafrasear, nunca literal).
+    renuncia_anticipatoria — ni se plantea intentarlo; la pregunta "¿para
+        qué?" ya no es queja, es una obviedad dicha sin dramatismo
+        (parafrasear, nunca literal).
   esfuerzo:
     persiste_con_vacilacion — sigue intentando cosas, pero con menos fe.
     selectivo_elige_donde_intentar — ya solo se molesta en algunas cosas y
@@ -103,9 +154,12 @@ EJE "recompensa" (capacidad de que las cosas den gusto):
     intacta — disfruta de lo suyo como siempre.
     esfuerzo_por_disfrutar — todavía disfruta, pero le cuesta, tiene que
         ponerle de su parte.
-    indiferencia_con_extraneza — lo que antes le gustaba lo mira y no le dice
-        nada, y le resulta raro ("antes esto me encantaba; ahora lo miro y
-        nada"). El marcador es la extrañeza, no la tristeza.
+    indiferencia_con_extraneza — lo que antes le gustaba lo mira y no le
+        despierta nada, y eso le desconcierta. El registro que buscas NO es el
+        de la pena/tristeza, sino el de la rareza ante la propia indiferencia
+        — pero NO uses las palabras "extrañeza" ni "tristeza": la persona lo
+        dice a su manera ("no sé qué me pasa con esto", "lo miro y nada", "es
+        como si le hubiera pasado a otro"). (parafrasear, nunca literal)
     extraneza_tambien_ausente — ni siquiera le extraña ya; ha dejado de
         recordar que aquello importaba, lo menciona solo si se le pregunta.
   sostenido_por (perfil sano de este eje):
@@ -118,15 +172,31 @@ EJE "recompensa" (capacidad de que las cosas den gusto):
         pero eso pasó y el gusto volvió. Se cuenta como circunstancia
         superada, no como algo que se le rompiera dentro.
     cayo_durante_la_adversidad_y_persiste — durante la época mala se le apagó
-        el disfrute y todavía no le ha vuelto del todo ("hago mis cosas otra
-        vez, funciono… pero aún no me llega"). Recuperación a medias.
+        el disfrute y todavía no le ha vuelto del todo: vuelve a funcionar, a
+        hacer sus cosas, pero el gusto aún no reaparece. Recuperación a medias
+        (parafrasear, nunca literal).
     deprimida_desde_el_inicio_de_la_ventana — NO es que se le apagara: es que
         no ha sido de disfrutar hasta donde alcanza a recordar. No hay un
-        "antes" mejor al que volver; lo cuenta como un rasgo suyo de siempre
-        ("nunca he sido muy de entusiasmarme con nada"), no como una pérdida.
+        periodo previo mejor al que volver; lo cuenta como un rasgo suyo de
+        siempre, no como una pérdida (parafrasear, nunca literal).
   actividad_canal_consumatorio — cuánto sigue buscando cosas que le gusten:
     mantenida / reducida / retirada / deprimida_desde_el_inicio (apenas busca,
         y no porque se apagara: es como ha sido siempre).
+
+EJE "pasividad" (cuánto de su tiempo es HACER frente a DEJAR PASAR) — aparece
+solo como intensidad en "creencias", sin bloque propio; se transmite en cómo
+describe sus días, no como una queja aparte:
+  ausente  — hace su vida con normalidad; los días están llenos.
+  leve     — deja pasar algún rato, aplaza cosas menores, pero en general
+             tira del día.
+  moderada — buena parte del tiempo se le va sin arrancar; cosas que antes
+             hacía sin pensar ahora se quedan sin hacer.
+  severa   — dejar pasar es el modo por defecto; el día se le va sin haber
+             hecho casi nada, y ya ni lo pelea.
+  Ojo: la pasividad es CONSECUENCIA de los otros ejes (no arranca porque no le
+  ve sentido a intentarlo, o porque nada le apetece), no una "vaguería" suelta.
+  Nárrala entrelazada con el control y la recompensa, nunca como problema
+  independiente.
 
 EJE "sesgo_valorativo" (cómo lee sus propios resultados) — campo "lectura":
     acorde_a_los_hechos — lee lo que le pasa como es, sin descontarlo.
@@ -183,13 +253,14 @@ EJE "bucle_autofocalizado" (qué pasa en los ratos parados) — campo "dinamica"
     la_recompensa_se_recupero_antes_que_el_control — lo de disfrutar volvió;
         lo de sentir que lo que hace sirve de algo, no.
     el_control_se_normalizo_antes_que_la_recompensa — ha vuelto a funcionar, a
-        hacer sus cosas con normalidad, pero el disfrute aún no le llega ("ya
-        estoy otra vez con todo… pero es como si lo hiciera otro, no me
-        llega"). Presente funcional, pasado en lo hedónico.
+        hacer sus cosas con normalidad, pero el disfrute aún no le llega:
+        presente funcional, con lo hedónico todavía en pasado — capaz otra vez,
+        sin que le llegue (parafrasear, nunca literal).
     recompensa_de_rasgo_con_control_solo_transitorio — hubo un bache en que se
         sintió sin fuelle, pero eso pasó; lo del disfrute es OTRA cosa, no es
         de ahora, es como ha sido siempre.
     la_recompensa_nunca_se_afecto / el_control_nunca_se_afecto — ese eje nunca
         se movió (no aparece en esta tanda del set).
 
-Ahora escribe SOLO el monólogo de esta persona. Nada más.
+Ahora escribe SOLO los turnos del paciente en la entrevista, con las preguntas
+del entrevistador como acotaciones genéricas entre corchetes. Nada más.
