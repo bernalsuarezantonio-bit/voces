@@ -170,6 +170,40 @@ Las bandas de pasividad por encima de `off_max` son, por tanto,
 esto se documenta explícitamente porque cambia cómo debe leerse
 `creencias.pasividad` frente a las otras tres dimensiones.
 
+### `on_min` es umbral de DETECCIÓN, no de SEVERIDAD → frontera ausente/leve
+
+Punto conceptual que fija cómo se ancla toda la gradación de este proyecto.
+La especificación inicial de `voces` decía "la banda severa arranca en los
+umbrales sellados". **Se sustituye por corrección** (no por conveniencia ni
+por ajuste a los datos de ninguna trayectoria — la decisión es sobre el
+CONCEPTO): aquella redacción confundía dos cosas distintas.
+
+`on_min` es, en el motor madre, el umbral de **DETECCIÓN** del fenotipo: el
+punto que separa `null` del mecanismo (p99(null) < on_min < p1(mecanismo)).
+Es donde el fenotipo se vuelve *distinguible del sano* — es decir, donde
+*aparece*. No es un umbral de **SEVERIDAD**. Algo recién detectable es
+**leve**, no grave. Anclar "severa" en on_min habría mapeado la mera
+aparición del fenotipo a su banda más grave, que es un error de concepto:
+colapsaría toda la gradación (casi todo lo presente sería "severa") y
+contradiría P3.
+
+Por tanto `on_min` (o `off_max` donde sea la única cota) es correctamente la
+frontera **ausente → leve**, y los tres tramos activos `[on_min, 1]` se
+parten en tercios (leve / moderada / severa). Esto preserva a la vez la
+regla del sano en las 4 dimensiones (todo lo que el motor madre certifica
+como no-distinguible-de-null queda en "ausente") y la gradación de P3.
+Consecuencia registrada del caso que motivó la revisión: anhedonia 0.720 →
+**moderada** (no severa), y es el resultado correcto bajo este anclaje.
+
+> **Nada de esto toca los umbrales SELLADOS del prereg v2.** Los `on_min` /
+> `off_max` del motor madre siguen siendo exactamente lo que sellaron —
+> fronteras de detección null/mecanismo— y NO se mueven. `voces` es
+> exploratorio y solo añade, por ENCIMA de esas cotas, una gradación
+> INTERNA (leve/moderada/severa) para la capa narrativa. Los umbrales
+> sellados no se re-anclan: se *interpretan* (on_min = ausente/leve). El
+> umbral diagnóstico del motor madre y la gradación narrativa de voces son
+> dos capas separadas; esta segunda no tiene ningún estatus preregistrado.
+
 ### Fórmula (`src/extractor.py::banda`)
 
 Con ambos puntos sellados y distintos (caso `negatividad`):
@@ -282,8 +316,8 @@ Rama activa (banda leve/moderada/severa) — `VOCAB_CONTROL_ACTIVO`:
 
 Rama sana (banda ausente): `creencia: conexion_esfuerzo_resultado_intacta`,
 `sostenido_por: los_reveses_se_atribuyen_a_causas_puntuales_y_externas`,
-`curso` ∈ {nunca_se_afecto, se_normalizo_antes_de_la_medicion} — ver más
-abajo, sección "`curso`".
+`curso` ∈ {nunca_se_afecto, cayo_durante_la_adversidad_y_se_recupero,
+se_normalizo_antes_de_la_medicion} — ver más abajo, sección "`curso`".
 
 En ambas ramas, además: `generalizacion` (solo rama activa) ∈
 {generalizado_a_todas_las_areas, localizado_en_algunas_areas}, y
@@ -302,7 +336,9 @@ Rama activa — `VOCAB_RECOMPENSA_ACTIVO`:
 
 Rama sana: `disponibilidad: intacta`, `valoracion: intacta`,
 `sostenido_por: el_interes_se_mantiene_sin_necesitar_mas_esfuerzo`, `curso`
-∈ {nunca_se_afecto, se_normalizo_antes_de_la_medicion} — ver más abajo.
+∈ {nunca_se_afecto, cayo_durante_la_adversidad_y_se_recupero,
+se_normalizo_antes_de_la_medicion} — ver más abajo. `curso` de recompensa
+usa la latente R desenmascarada (regla de latentes, más abajo).
 `disponibilidad: intacta` aparece SIEMPRE (en las dos ramas): el mundo de
 este piloto no modela privación de recompensa, solo pérdida de valoración —
 distinción central de G2. `actividad_canal_consumatorio` ∈ {mantenida,
@@ -375,50 +411,73 @@ cambio "unos 10 meses" — la diferencia entre ambos campos ES la ventana de
 medición distinta, traducida a tiempo humano en vez de a números de paso
 (ver `docs/T8_detalle.md`).
 
-### `curso`: nunca_se_afecto vs. se_normalizo_antes_de_la_medicion
+### Regla: `curso` se evalúa sobre LATENTES; las bandas sobre el fenotipo
+
+Las **bandas de presentación** (`creencias.*`) se leen de la dimensión
+FENOTÍPICA tal como la mide el motor madre (desesperanza, anhedonia,
+pasividad, negatividad). El **`curso`** de una dimensión —¿cayó y se
+recuperó, o nunca se afectó?— se evalúa en cambio sobre la LATENTE (C para
+control, R para recompensa). Dos razones:
+
+1. La voz verbaliza experiencia interna (P1): el curso es una afirmación
+   sobre lo que le pasó a la persona por dentro, no sobre lo que un
+   instrumento habría puntuado en un momento dado.
+2. La anhedonia fenotípica `(1−R)·C` está ENMASCARADA cuando C está hundido
+   (ver `docs/HALLAZGOS.md`, H1): un déficit latente real de R se lee como
+   cero mientras el control esté colapsado. Evaluar el curso de recompensa
+   sobre la anhedonia fenotípica diría "la recompensa nunca se afectó" en
+   T1/T3/T5 — falso: R cayó a mínimos ~0.07–0.09 durante el bloque. Para
+   desenmascarar, la latente R se evalúa con C sano: `(1−R)·C_basal`.
+
+### `curso`: tres valores
 
 Cuando `control` o `recompensa` leen "ausente" en la medición,
 `estructura_experiencia` (bloque sano de esa dimensión) añade `curso` ∈
-{nunca_se_afecto, se_normalizo_antes_de_la_medicion}. NO son
-intercambiables: "recuperar el disfrute" y "no haberlo perdido nunca" son
-experiencias distintas, y colapsarlas en un "ausente" plano borraba esa
-diferencia (corrección de vocabulario tras inspección de T1).
+{nunca_se_afecto, cayo_durante_la_adversidad_y_se_recupero,
+se_normalizo_antes_de_la_medicion}. Criterio: ¿la latente (desenmascarada)
+cruzó su banda de fenotipo (`on_min`) en algún bloque del periodo adverso?
 
-Se decide empíricamente, no por mecanismo: ¿esta dimensión, leída con su
-banda real (no con el valor crudo de C/R), llegó a cruzar su propia banda
-"leve" en ALGÚN bloque de pasos dentro de "periodo_adverso"? Si nunca la
-cruzó, `nunca_se_afecto`; si la cruzó y volvió a "ausente" para cuando se
-mide, `se_normalizo_antes_de_la_medicion`. Sin periodo adverso (T7),
-`nunca_se_afecto` por construcción — no hay nada que haya podido afectarla.
+- **nunca_se_afecto**: no la cruzó. No hay nada que recuperar (locus limpio
+  de verdad). Único caso en el piloto: T7 (sin adversidad), ambas
+  dimensiones.
+- **cayo_durante_la_adversidad_y_se_recupero** (solo recompensa): R cruzó
+  durante el bloque y se recuperó. Semántica **G2**: la caída en-bloque es
+  PRIVACIÓN ambiental — no había premio que obtener en ese periodo (el mundo
+  no responde) —, NO pérdida de valoración con disponibilidad intacta (esa
+  es la anhedonia de T2). Se narra como circunstancia del periodo ("entonces
+  no había mucho de lo que disfrutar"), no como secuela. En el piloto:
+  recompensa de T1/T3/T4/T5/T6.
+- **se_normalizo_antes_de_la_medicion** (solo control): C cayó durante el
+  bloque y se recuperó. No es privación (el control no es un recurso
+  ambiental que el mundo reparta), es un déficit de expectativa de control
+  que se resolvió. En el piloto: control de T2/T4/T6/T8.
 
-Hallazgo al calcularlo sobre las 8 trayectorias reales (`src/extractor.py::
-_curso`): `control` SIEMPRE cruza su banda "leve" durante el periodo adverso
-en el mundo bloque, en las 8 — el canal instrumental se resiente en
-cualquier mecanismo cuando el mundo deja de responder, locus o no. `recompensa`
-en cambio NUNCA la cruza DURANTE el periodo adverso en ninguna trayectoria
-donde luego lee "ausente" — no porque R no se mueva (de hecho cae en picado,
-`R` mínimo ≈0.07–0.09 en adversidad en las 8), sino porque `anhedonia =
-(1−R)·C` exige control relativamente intacto para registrar ("una R baja
-arrastrada por la pasividad no cuenta como anhedonia", `measure.py`), y
-durante el periodo adverso C TAMBIÉN está cayendo — se enmascaran mutuamente.
-Por eso T1 (locus=control puro) lee `la_recompensa_nunca_se_afecto`: no es
-que R no se moviera (si se movió, y mucho), es que el fenotipo de recompensa
-nunca llegó a hacerse visible en ningún punto de la trayectoria — muy
-distinto del "se recuperó" que sugería la redacción anterior.
+La asimetría de valores entre control y recompensa ante el MISMO evento
+(caída en-bloque + recuperación) es principiada, no un atajo: G2 trata la
+pérdida de acceso al premio como ambiental por definición; el control no
+tiene análogo ambiental. Es exactamente la distinción que el motor codifica
+—el premio del bloque cae porque el mundo no lo entrega— y que la capa
+narrativa debe poder oír.
 
 ### `asimetria`
 
-Cuando `control` y `recompensa` tienen bandas distintas de "ausente"/"no
-ausente" entre sí, `patron_temporal` añade `asimetria`, construida a partir
-de `curso` de la dimensión que SÍ lee "ausente" (para no repetir la lógica
-en dos sitios) ∈ {la_recompensa_nunca_se_afecto,
-la_recompensa_se_normalizo_antes_que_el_control, el_control_nunca_se_afecto,
-el_control_se_normalizo_antes_que_la_recompensa}. El eje central de T8 (ver
-`docs/T8_detalle.md`, único caso del set con `el_control_se_normalizo_antes_
-que_la_recompensa` — el "convaleciente": recuperó primero lo instrumental,
-la capacidad hedónica todavía rezagada), pero el campo puede aparecer en
-cualquier trayectoria con esa disociación — p. ej. T1/T3/T5 (mecanismo con
-locus en control puro: `la_recompensa_nunca_se_afecto`) o T2 (locus en
-recompensa: `el_control_se_normalizo_antes_que_la_recompensa`, porque C SÍ
-se resintió durante la adversidad aunque no sea el locus del mecanismo, y
-para la medición ya se había normalizado).
+Cuando `control` y `recompensa` tienen bandas distintas entre sí (una activa,
+otra ausente), `patron_temporal` añade `asimetria`, derivada del `curso` de
+la que lee "ausente" ∈ {la_recompensa_nunca_se_afecto,
+la_recompensa_se_recupero_antes_que_el_control, el_control_nunca_se_afecto,
+el_control_se_normalizo_antes_que_la_recompensa}. Dos ejes opuestos y ambos
+reales en el piloto:
+
+- **T1/T3/T5** (locus en control): recompensa ausente con curso
+  `cayo_...privacion`, control aún activo → `la_recompensa_se_recupero_antes_
+  que_el_control`. La privación de premio se levantó al volver el mundo; el
+  déficit de control persiste (es el locus).
+- **T8** (recuperación sana, único del set) y **T2** (locus en recompensa):
+  control ausente con curso `se_normalizo`, recompensa aún activa →
+  `el_control_se_normalizo_antes_que_la_recompensa`. Lo instrumental se
+  recuperó primero; la capacidad hedónica va rezagada (T8, el
+  "convaleciente") o es el locus que no cede (T2). Ver `docs/T8_detalle.md`.
+
+(Las variantes `..._nunca_se_afecto` quedan en el vocabulario para
+trayectorias sin privación previa de la dimensión ausente; no se dan en el
+piloto porque toda adversidad de bloque afecta a ambas latentes.)

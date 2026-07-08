@@ -149,14 +149,30 @@ VOCAB_BUCLE = {
     "moderada": "recursividad_marcada_en_los_huecos_de_accion",
     "severa":   "recursividad_dominante_consume_el_hueco_de_accion",
 }
-# "curso" de una dimensión que lee AUSENTE en la medición: si nunca cruzó su
-# propia banda "leve" durante el periodo adverso, no hay nada que recuperar
-# — es un locus limpio (CURSO_NUNCA_AFECTADO). Si sí la cruzó y volvió a
-# ausente para cuando se mide, sí hubo caída y retorno
-# (CURSO_SE_NORMALIZO). Son experiencias distintas (recuperar el disfrute
-# vs. no haberlo perdido nunca) y NO son intercambiables — de ahí que estén
-# separadas en el vocabulario en vez de colapsarse en un "ausente" plano.
+# "curso" de una dimensión que lee AUSENTE en la medición. REGLA (ver
+# docs/GRAMATICA.md): el curso se evalúa sobre la LATENTE (C para control,
+# R para recompensa), no sobre la dimensión fenotípica de presentación —
+# porque la voz verbaliza experiencia interna (P1), y porque la dimensión
+# fenotípica de recompensa ((1−R)·C) queda ENMASCARADA cuando C está hundido
+# (compuerta de observabilidad; ver docs/HALLAZGOS.md). Para desenmascarar,
+# la latente R se evalúa con C sano (C basal): (1−R)·C_basal.
+#
+# Tres valores, NO intercambiables:
+#  - CURSO_NUNCA_AFECTADO: la latente no cruzó su banda en ningún momento del
+#    periodo adverso. No hay nada que recuperar (locus limpio de verdad).
+#  - CURSO_CAYO_PRIVACION: la latente de RECOMPENSA cayó durante el bloque y
+#    se recuperó. Semántica G2: la caída en-bloque es PRIVACIÓN ambiental (no
+#    había premio que obtener en ese periodo), NO pérdida de valoración con
+#    disponibilidad intacta (esa es la anhedonia de T2). El propio motor
+#    genera esta caída porque el mundo no entrega premio en el bloque.
+#  - CURSO_SE_NORMALIZO: la latente de CONTROL cayó durante el bloque y se
+#    recuperó. No es privación (el control no es un recurso ambiental); es un
+#    déficit de expectativa de control que se resolvió.
+# La asimetría de valores por dimensión es PRINCIPIADA, no un atajo: G2 trata
+# la pérdida de acceso al premio como ambiental por definición; el control no
+# tiene un análogo ambiental.
 CURSO_NUNCA_AFECTADO = "nunca_se_afecto"
+CURSO_CAYO_PRIVACION = "cayo_durante_la_adversidad_y_se_recupero"
 CURSO_SE_NORMALIZO = "se_normalizo_antes_de_la_medicion"
 
 
@@ -200,31 +216,41 @@ def _bucle_autofocalizado(log, mask):
     return float(delta.mean()), float(retirada.mean())
 
 
-def _curso(log, mask_adverso, dim, es_bloque, w=40):
-    """¿Esta dimensión (actualmente ausente) llegó a cruzar su propia banda
-    "leve" en algún bloque de `w` pasos DENTRO del periodo adverso? Se mide
-    con la banda real (desesperanza para control, anhedonia para
-    recompensa), no con el valor crudo de C/R — es la lectura que la capa
-    narrativa vería si se midiera justo ahí, no una proxy. Sin periodo
-    adverso (T7) no hay nada que haya podido afectarla: nunca_se_afecto por
-    construcción."""
+def _cruzo_en_adverso(log, mask_adverso, dim, C_basal, es_bloque, w=40):
+    """¿La LATENTE de `dim` cruzó su banda de fenotipo (on_min) en algún
+    bloque de `w` pasos DENTRO del periodo adverso? Se evalúa sobre la
+    latente aislada, no sobre la dimensión fenotípica de presentación:
+      - control: 1 − C (ya es latente pura).
+      - recompensa: (1 − R)·C_basal — R aislada, usando C SANO para
+        desenmascarar (con C real hundido, la anhedonia (1−R)·C se apaga
+        aunque R esté por los suelos; ver docs/HALLAZGOS.md).
+    Sin periodo adverso (T7) no hay adversidad que pudiera afectarla: False.
+    """
     if not es_bloque:
-        return CURSO_NUNCA_AFECTADO
+        return False
     idx = np.where(mask_adverso)[0]
-    umbral = UMBRALES["control"]["on_min"] if dim == "control" else UMBRALES["recompensa"]["on_min"]
+    on_min = UMBRALES["control"]["on_min"] if dim == "control" else UMBRALES["recompensa"]["on_min"]
     for i in range(0, len(idx), w):
         bloque = idx[i:i + w]
         if len(bloque) == 0:
             continue
-        C = float(log["C"][bloque].mean())
-        R = float(log["R"][bloque].mean())
-        act = float(log["act"][bloque].mean())
-        sesgo = float(log["sesgo"][bloque].mean())
-        dims = _measure.dimensiones(C, R, act, sesgo)
-        valor = dims["desesperanza"] if dim == "control" else dims["anhedonia"]
-        if valor >= umbral:
-            return CURSO_SE_NORMALIZO
-    return CURSO_NUNCA_AFECTADO
+        if dim == "control":
+            valor = 1.0 - float(log["C"][bloque].mean())
+        else:
+            valor = (1.0 - float(log["R"][bloque].mean())) * C_basal
+        if valor >= on_min:
+            return True
+    return False
+
+
+def _curso(dim, cruzo_en_adverso):
+    """Traduce (dimensión, ¿cruzó banda en la adversidad?) al valor de curso.
+    Ver el comentario de las constantes CURSO_* para la semántica G2 que
+    justifica que control y recompensa reciban valores distintos ante el
+    mismo evento (caída en-bloque + recuperación)."""
+    if not cruzo_en_adverso:
+        return CURSO_NUNCA_AFECTADO
+    return CURSO_CAYO_PRIVACION if dim == "recompensa" else CURSO_SE_NORMALIZO
 
 
 def _generalizacion(log, mask):
@@ -305,7 +331,7 @@ def _bloque_control(log, banda_control, mask_adverso, mask_basal, mask_medicion,
     }
 
     if banda_control == "ausente":
-        curso = _curso(log, mask_adverso, "control", es_bloque)
+        curso = _curso("control", _cruzo_en_adverso(log, mask_adverso, "control", None, es_bloque))
         return {
             "creencia": "conexion_esfuerzo_resultado_intacta",
             "sostenido_por": "los_reveses_se_atribuyen_a_causas_puntuales_y_externas",
@@ -320,7 +346,7 @@ def _bloque_control(log, banda_control, mask_adverso, mask_basal, mask_medicion,
     return bloque, None
 
 
-def _bloque_recompensa(log, banda_recompensa, R_final, mask_adverso, mask_basal, mask_medicion, es_bloque):
+def _bloque_recompensa(log, banda_recompensa, R_final, mask_adverso, mask_basal, mask_medicion, es_bloque, C_basal):
     tasa_basal = float(log["acted_r"][mask_basal].mean()) if mask_basal.any() else None
     tasa_medicion = float(log["acted_r"][mask_medicion].mean()) if mask_medicion.any() else None
     actividad, ratio = _actividad_canal(tasa_basal, tasa_medicion)
@@ -334,7 +360,7 @@ def _bloque_recompensa(log, banda_recompensa, R_final, mask_adverso, mask_basal,
     }
 
     if banda_recompensa == "ausente":
-        curso = _curso(log, mask_adverso, "recompensa", es_bloque)
+        curso = _curso("recompensa", _cruzo_en_adverso(log, mask_adverso, "recompensa", C_basal, es_bloque))
         return {
             "disponibilidad": "intacta",
             "valoracion": "intacta",
@@ -402,10 +428,14 @@ def construir(tid):
     creencias["bucle_autofocalizado"] = banda_bucle(erosion)
 
     es_bloque = spec["phases"] is MUNDO_BLOQUE
+    # C basal (último cuarto de la línea de base, ya estacionario) — sirve
+    # para desenmascarar la latente R al evaluar su curso (ver _cruzo_en_adverso)
+    idx_basal = np.where(mask_basal)[0]
+    C_basal = float(log["C"][idx_basal[len(idx_basal) * 3 // 4:]].mean()) if len(idx_basal) else 0.7
     bloque_control, curso_control = _bloque_control(
         log, creencias["control"], mask_adverso, mask_basal, mask_medicion, es_bloque)
     bloque_recompensa, curso_recompensa = _bloque_recompensa(
-        log, creencias["recompensa"], ph["R_final"], mask_adverso, mask_basal, mask_medicion, es_bloque)
+        log, creencias["recompensa"], ph["R_final"], mask_adverso, mask_basal, mask_medicion, es_bloque, C_basal)
     estructura = {
         "control": bloque_control,
         "recompensa": bloque_recompensa,
@@ -428,7 +458,7 @@ def construir(tid):
         if creencias["control"] != "ausente" and creencias["recompensa"] == "ausente":
             patron_temporal["asimetria"] = (
                 "la_recompensa_nunca_se_afecto" if curso_recompensa == CURSO_NUNCA_AFECTADO
-                else "la_recompensa_se_normalizo_antes_que_el_control"
+                else "la_recompensa_se_recupero_antes_que_el_control"
             )
         elif creencias["control"] == "ausente" and creencias["recompensa"] != "ausente":
             patron_temporal["asimetria"] = (
