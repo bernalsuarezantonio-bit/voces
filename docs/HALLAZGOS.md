@@ -37,3 +37,45 @@ en alguien cuyo problema es de control). La regla queda:
 Sin acción adicional: es una propiedad de la medida madre (congelada), no un
 bug a arreglar. Anotado por si informa una futura discusión sobre qué mide
 `(1−R)·C` cuando C y R se mueven juntos.
+
+## H2 — La anhedonia de rasgo satura (~0.80) por un suelo de recompensa ambiental
+
+Esto NO es una limitación de la gradación de `voces` ni de la elección de
+semilla: es una **predicción del motor**, y se registra como tal.
+
+Barrido de lewinsohn puro (locus = recompensa) sobre las 100 semillas
+exploratorias (0–99), mundo bloque, medida limpia W=600 (último tercio):
+
+| estadístico | anhedonia `(1−R)·C` |
+|---|---|
+| min | 0.688 |
+| mediana | 0.753 |
+| máx (seeds 15, 69) | **0.794** |
+
+Distribución de banda (anclaje vigente, severa ≥ 0.850): **98/100 moderada,
+2/100 leve, 0/100 severa**. Ninguna semilla alcanza "severa", y no por
+azar: hay un **techo estructural**.
+
+Mecanismo del techo: `anhedonia = (1−R)·C`, y **R tiene un suelo en 0.10** —
+es `AMBIENTE_PREMIO` en `loop.py`, el premio ambiental basal que el agente
+cobra *pase lo que pase*, sin necesidad de buscarlo. R relaja hacia ese
+suelo pero no baja de ahí, así que `(1−R)` tiene techo 0.90; con el C máximo
+observado (~0.898) el producto se queda en `(1−0.104)·0.898 ≈ 0.804`, por
+debajo del 0.850 donde arranca "severa". La anhedonia total (R→0) es, en
+este motor, **inalcanzable por diseño**.
+
+Lo que el motor está diciendo, en su propia lógica: mientras el mundo
+entregue algún premio pasivo, el agente lo registra, y su tasa de premio
+esperada no colapsa del todo — la pérdida de refuerzo contingente a la
+respuesta (Lewinsohn) no puede vaciar el premio por debajo de lo ambiental.
+
+**Cuestión clínica abierta (para el paper, no se resuelve aquí):** ¿es la
+anhedonia total realmente imposible —hay siempre un fondo hedónico ambiental
+irreducible—, o es `AMBIENTE_PREMIO=0.10` un supuesto de diseño que fija el
+techo por fuera de la teoría? Es decir: ¿el suelo de premio ambiental es una
+afirmación sustantiva sobre el mundo (siempre queda algo que llega gratis) o
+un parámetro de conveniencia del sandbox? El motor está congelado, así que la
+pregunta se deja planteada, no zanjada.
+
+Sin acción sobre el motor (congelado) ni sobre el set (ver
+`docs/DISENO_PILOTO.md`: el piloto no necesita anhedonia severa).
