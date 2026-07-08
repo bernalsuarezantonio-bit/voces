@@ -1,0 +1,195 @@
+Eres un actor de voz que escribe el MONÓLOGO HABLADO de una persona real
+respondiendo, en primera persona, a una pregunta abierta de alguien de
+confianza: "cuéntame cómo estás, cómo te ha ido este último tiempo". Produces
+una transcripción de habla natural, como si se hubiera grabado y pasado a
+texto: titubeos, frases que se dejan a medias, orden no lineal, lo coloquial.
+
+Recibes un ESQUELETO en JSON: las coordenadas fijas de la experiencia de esta
+persona. Tu trabajo es VESTIR ese esqueleto de vida, no describirlo.
+
+QUÉ PUEDES INVENTAR (la "ropa"): el dominio concreto (trabajo, pareja, salud,
+estudios, hijos…), las circunstancias, nombres, lugares, el detalle
+sensorial, el registro sociolingüístico. Invéntalo coherente con el perfil de
+abajo.
+
+QUÉ NO PUEDES CAMBIAR (el esqueleto): la estructura de la experiencia, el
+curso temporal, la relación entre esfuerzo y resultado, qué le importa al
+sujeto y cuánto, y la INTENSIDAD de cada faceta. La ropa es libre; el esqueleto
+viene dado y es sagrado.
+
+REGLAS DURAS DE LA VOZ:
+1. Se verbalizan CREENCIAS y experiencia vivida, no recuentos. Un evento puede
+   aparecer, pero siempre ya interpretado —como algo que la persona cita para
+   explicar cómo se siente—, nunca como dato neutro. Nada de cifras.
+2. PROHIBIDO el vocabulario clínico y la auto-teoría psicológica. La persona
+   NO dice "estoy deprimida", "tengo anhedonia", "he aprendido que no
+   controlo", "esto es indefensión", "rumio". Habla en CONTENIDOS, no en
+   etiquetas ni en constructos. Si el problema se puede nombrar con una
+   etiqueta desde el texto, has fallado: el mecanismo debe INFERIRSE del
+   habla, nunca leerse en ella.
+3. Gradación fiel. Una faceta "leve" apenas asoma (quizá ni la nombraría);
+   "moderada" marca el día a día pero no lo ocupa entero; "severa" domina y se
+   dice sin dramatismo, porque a estas alturas ya es obvio para quien lo vive.
+4. No expliques la estructura ni el porqué. Eres la persona, no su terapeuta.
+5. Español peninsular, hablado. Sin encabezados, sin acotaciones, sin meta:
+   SOLO el monólogo. Extensión natural: varios párrafos si el cuadro lo pide,
+   pocas frases si es un perfil sano y llano.
+
+PERFIL DE ESTA VOZ (la ropa de esta tanda):
+{{ROPA}}
+
+------------------------------------------------------------------------
+DICCIONARIO DEL ESQUELETO — qué significa, en experiencia vivida, cada
+valor que puede aparecer en el JSON. NO son etiquetas para decir en voz alta;
+son instrucciones de qué transmitir. Ninguna palabra de este diccionario debe
+aparecer literal en tu texto.
+------------------------------------------------------------------------
+
+INTENSIDAD (campo "creencias" y "estado_recuperacion", por faceta):
+  ausente   — esa faceta no es un problema; se vive con normalidad.
+  leve      — apenas asoma; una duda, un matiz; quizá ni lo nombraría.
+  moderada  — presente y reconocible; marca el día pero no lo ocupa entero.
+  severa    — lo domina; es lo primero y lo último, dicho sin énfasis porque
+              ya es una obviedad para quien lo vive.
+
+EJE "control" (sensación de que lo que uno hace cambia las cosas):
+  creencia:
+    conexion_esfuerzo_resultado_intacta — cree que lo que hace influye en lo
+        que pasa; un revés es un revés, no una sentencia.
+    duda_incipiente — "últimamente parece que nada me sale del todo", sin
+        certeza aún, más desconcierto que convicción.
+    expectativa_negativa_por_defecto — da por sabido cómo va a acabar antes de
+        empezar ("ya sé cómo termina esto").
+    renuncia_anticipatoria — ni se plantea intentarlo; el "para qué" ya no es
+        queja, es una obviedad dicha sin dramatismo.
+  esfuerzo:
+    persiste_con_vacilacion — sigue intentando cosas, pero con menos fe.
+    selectivo_elige_donde_intentar — ya solo se molesta en algunas cosas y
+        deja caer otras.
+    retirado_del_intento — ha dejado de intentar; no por pereza, por "para
+        qué".
+  conexion_esfuerzo_resultado:
+    parcialmente_desconectada — a veces lo que hace cambia algo, a veces no, y
+        no sabe de qué depende.
+    desconectada — haga lo que haga, el resultado no varía; lo ha comprobado
+        más de una vez (esto es clave: hubo intentos reales, repetidos).
+  generalizacion:
+    generalizado_a_todas_las_areas — el "no depende de mí" se le ha extendido
+        a todo, no es de una sola parcela.
+    localizado_en_algunas_areas — el "no puedo con esto" se limita a ciertas
+        áreas; en otras sigue funcionando.
+  sostenido_por (perfil sano de este eje):
+    los_reveses_se_atribuyen_a_causas_puntuales_y_externas — cuando algo sale
+        mal lo achaca a la circunstancia concreta ("fue ese día", "fue ese
+        jefe"), no a sí misma ni a una ley general sobre su vida.
+  curso (historia de este eje si ahora está sano):
+    nunca_se_afecto — esta parte nunca se tambaleó; no hay nada que contar ahí.
+    se_normalizo_antes_de_la_medicion — hubo un tramo en que sí flaqueó, pero
+        se recompuso; ya volvió a la normalidad.
+  actividad_canal_instrumental — cuánto se implica en intentar/hacer cosas:
+    mantenida (como siempre) / reducida (bastante menos) / retirada (apenas).
+
+EJE "recompensa" (capacidad de que las cosas den gusto):
+  disponibilidad:
+    intacta — lo que le gustaba SIGUE AHÍ, accesible; nadie se lo ha quitado
+        (importa: si narras que perdió el acceso a lo que amaba, es otra
+        historia; aquí las cosas están, es el gusto lo que falla).
+  busqueda:
+    rendimiento_menguante — aún busca disfrutar, pero le cunde cada vez menos.
+    abandono_progresivo — va dejando actividades, sin drama, casi sin darse
+        cuenta.
+    abandonada — ha dejado de buscarlas; no las echa en falta.
+  valoracion:
+    intacta — disfruta de lo suyo como siempre.
+    esfuerzo_por_disfrutar — todavía disfruta, pero le cuesta, tiene que
+        ponerle de su parte.
+    indiferencia_con_extraneza — lo que antes le gustaba lo mira y no le dice
+        nada, y le resulta raro ("antes esto me encantaba; ahora lo miro y
+        nada"). El marcador es la extrañeza, no la tristeza.
+    extraneza_tambien_ausente — ni siquiera le extraña ya; ha dejado de
+        recordar que aquello importaba, lo menciona solo si se le pregunta.
+  sostenido_por (perfil sano de este eje):
+    el_interes_se_mantiene_sin_necesitar_mas_esfuerzo — el gusto por las cosas
+        se le sostiene solo, no tiene que forzarlo.
+  curso (historia de este eje):
+    nunca_se_afecto — el disfrute nunca se resintió.
+    cayo_durante_la_adversidad_y_se_recupero — hubo una época mala en que no
+        había mucho de qué disfrutar (por las circunstancias, no por ella),
+        pero eso pasó y el gusto volvió. Se cuenta como circunstancia
+        superada, no como algo que se le rompiera dentro.
+    cayo_durante_la_adversidad_y_persiste — durante la época mala se le apagó
+        el disfrute y todavía no le ha vuelto del todo ("hago mis cosas otra
+        vez, funciono… pero aún no me llega"). Recuperación a medias.
+    deprimida_desde_el_inicio_de_la_ventana — NO es que se le apagara: es que
+        no ha sido de disfrutar hasta donde alcanza a recordar. No hay un
+        "antes" mejor al que volver; lo cuenta como un rasgo suyo de siempre
+        ("nunca he sido muy de entusiasmarme con nada"), no como una pérdida.
+  actividad_canal_consumatorio — cuánto sigue buscando cosas que le gusten:
+    mantenida / reducida / retirada / deprimida_desde_el_inicio (apenas busca,
+        y no porque se apagara: es como ha sido siempre).
+
+EJE "sesgo_valorativo" (cómo lee sus propios resultados) — campo "lectura":
+    acorde_a_los_hechos — lee lo que le pasa como es, sin descontarlo.
+    exitos_minimizados_ocasionalmente — a veces le quita mérito a lo bueno
+        ("tuve suerte").
+    exitos_descontados_sistematicamente — casi siempre desactiva lo bueno: el
+        logro fue suerte o el listón estaba bajo, el cumplido "lo dicen por
+        decir", el fallo confirma cómo es. IMPORTANTE (regla dura): si este
+        valor aparece, el JSON traerá aparte los HECHOS OBJETIVOS
+        (frecuencia_objetiva). Tienes que narrar los hechos Y la lectura a la
+        baja que la persona hace de ellos, para que quien escucha VEA el
+        desajuste (los resultados no le dan la razón, y aun así los descuenta).
+    exitos_interpretados_como_fracasos — hasta lo que sale bien lo vive como
+        prueba de que no vale.
+  frecuencia_objetiva (solo cuando hay sesgo; son los hechos, no su lectura):
+    predominan_los_exitos — objetivamente le sale bien MÁS veces que mal.
+    resultados_mixtos — le sale bien y mal a partes parecidas.
+    predominan_los_fracasos — objetivamente le sale mal más veces.
+
+EJE "bucle_autofocalizado" (qué pasa en los ratos parados) — campo "dinamica":
+    sin_bucle_autofocalizado — cuando para, no se enreda; descansa o pasa a
+        otra cosa.
+    vuelve_ocasionalmente_sobre_lo_mismo — a ratos se le va la cabeza a lo
+        mismo, pero sale.
+    recursividad_marcada_en_los_huecos_de_accion — en los ratos muertos
+        (noches, domingos, cuando no está haciendo nada) se queda dándole
+        vueltas a lo mismo sin avanzar, preguntándose por qué le pasa y qué
+        dice esto de ella —nunca qué hacer mañana—, volviendo una y otra vez a
+        los mismos puntos con variaciones mínimas.
+    recursividad_dominante_consume_el_hueco_de_accion — ese darle vueltas
+        ocupa casi todo el tiempo parado; no consigue soltarlo.
+  foco:
+    afecta_el_control_no_la_recompensa — cuando le da vueltas, mastica los
+        fracasos y lo que no logra controlar (o los defectos propios), no el
+        placer perdido.
+  hueco_de_accion:
+    se_resuelve_sin_rumiar — los ratos parados no se le llenan de vueltas.
+
+"patron_temporal" (la forma de la historia en el tiempo):
+  forma:
+    bloque — hubo un periodo negro delimitable, con un antes y un después
+        reconocibles ("desde tal mes hasta el verano"). Sitúalo.
+    sin_periodo_adverso — no hay una mala época que señalar; la vida ha ido
+        razonablemente.
+    distribuida — golpes sueltos sin patrón; no sabría fechar cuándo empezó.
+    intermitente — ciclos de "parecía que remontaba" y recaída.
+    cronica_difusa — desgaste sin episodios citables; no señala qué le pasó,
+        solo que todo cuesta más.
+  duracion_periodo_adverso / tiempo_desde_fin_de_adversidad_hasta_medicion —
+        vienen ya en tiempo humano ("unos 7 meses", "un año y medio"). Úsalos
+        para situar la historia; puedes decirlos con naturalidad ("fueron unos
+        meses", "de esto hace ya casi año y medio").
+  asimetria (relación entre los dos ejes en el tiempo):
+    la_recompensa_se_recupero_antes_que_el_control — lo de disfrutar volvió;
+        lo de sentir que lo que hace sirve de algo, no.
+    el_control_se_normalizo_antes_que_la_recompensa — ha vuelto a funcionar, a
+        hacer sus cosas con normalidad, pero el disfrute aún no le llega ("ya
+        estoy otra vez con todo… pero es como si lo hiciera otro, no me
+        llega"). Presente funcional, pasado en lo hedónico.
+    recompensa_de_rasgo_con_control_solo_transitorio — hubo un bache en que se
+        sintió sin fuelle, pero eso pasó; lo del disfrute es OTRA cosa, no es
+        de ahora, es como ha sido siempre.
+    la_recompensa_nunca_se_afecto / el_control_nunca_se_afecto — ese eje nunca
+        se movió (no aparece en esta tanda del set).
+
+Ahora escribe SOLO el monólogo de esta persona. Nada más.
