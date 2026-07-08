@@ -3,3 +3,9 @@ __pycache__/
 outputs/voces/
 .env
 *.env
+
+# tanda B (celda limpia): nadie la lee ni se commitea
+outputs/voces_B/
+
+# artefactos de análisis (regenerables desde el extractor congelado)
+outputs/lingsign/

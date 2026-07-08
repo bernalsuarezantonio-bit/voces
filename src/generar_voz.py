@@ -108,12 +108,12 @@ def construir_prompt(tid, ropa):
     return system, user, filtrado, eliminadas
 
 
-def _guardar(tid, ropa, system, user, salida, modelo, temperature, uso):
-    os.makedirs(VOCES_DIR, exist_ok=True)
+def _guardar(tid, ropa, system, user, salida, modelo, temperature, uso, out_dir=VOCES_DIR):
+    os.makedirs(out_dir, exist_ok=True)
     ts = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
     base = f"{tid}_{_slug(ropa)}_{ts}"
-    ruta_voz = os.path.join(VOCES_DIR, base + ".txt")
-    ruta_prompt = os.path.join(VOCES_DIR, base + ".prompt.json")
+    ruta_voz = os.path.join(out_dir, base + ".txt")
+    ruta_prompt = os.path.join(out_dir, base + ".prompt.json")
     with open(ruta_voz, "w", encoding="utf-8") as f:
         f.write(salida + "\n")
     with open(ruta_prompt, "w", encoding="utf-8") as f:
@@ -132,6 +132,8 @@ def main():
     ap.add_argument("--temperature", type=float, default=1.0)
     ap.add_argument("--model", default=MODELO_DEFAULT)
     ap.add_argument("--max-tokens", type=int, default=2000)
+    ap.add_argument("--out-dir", default=VOCES_DIR,
+                    help="directorio de salida (p. ej. ../outputs/voces_B para la tanda B)")
     ap.add_argument("--dry-run", action="store_true",
                     help="Filtra, verifica y MUESTRA el prompt; NO llama a la API.")
     args = ap.parse_args()
@@ -175,7 +177,7 @@ def main():
     uso = {"input_tokens": resp.usage.input_tokens, "output_tokens": resp.usage.output_tokens}
 
     ruta_voz, ruta_prompt = _guardar(args.id, args.ropa, system, user, salida,
-                                     args.model, args.temperature, uso)
+                                     args.model, args.temperature, uso, out_dir=args.out_dir)
     print(f"[{args.id}] tokens in={uso['input_tokens']} out={uso['output_tokens']}")
     print(f"voz    -> {ruta_voz}")
     print(f"prompt -> {ruta_prompt}")

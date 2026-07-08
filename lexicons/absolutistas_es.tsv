@@ -1,0 +1,32 @@
+# Diccionario absolutista — traducción sistemática al español, palabra por palabra.
+# FUENTE: Al-Mosaiwi & Johnstone (2018), "In an Absolute State: Elevated Use of
+#   Absolutist Words Is a Marker Specific to Anxiety, Depression, and Suicidal
+#   Ideation", Clinical Psychological Science 6(4):529-542. Diccionario de 19
+#   términos absolutistas (Table/Appendix).
+# REGLA DE TRADUCCIÓN (documentada): cada término inglés -> su(s) equivalente(s)
+#   español(es) de diccionario bilingüe, incluyendo las variantes de flexión
+#   (género/número) que el español obliga y que el inglés no marca. Las frases
+#   multipalabra se marcan como tales. Overlaps con otras features (p. ej.
+#   siempre/nunca/nada también en curso-estabilidad/negación) son esperados y
+#   legítimos: cada feature usa su propia lista por diseño. Dentro de ESTA
+#   feature, cada forma superficial cuenta una sola vez (el matcher deduplica).
+# Formato: english<TAB>formas_es(coma)<TAB>nota
+absolutely	absolutamente	adverbio
+all	todo,toda,todos,todas	cuantificador universal; 4 formas de flexión
+always	siempre
+complete	completo,completa,completos,completas	adjetivo; 4 formas
+completely	completamente	adverbio
+constant	constante,constantes	adjetivo; sing/plur
+constantly	constantemente	adverbio
+definitely	definitivamente	adverbio
+entire	entero,entera,enteros,enteras	adjetivo; 4 formas
+ever	jamás	DECISIÓN: par ever/never -> jamás/nunca (ambos adverbios enfáticos de totalidad temporal); 'ever' positivo ('alguna vez') no es absolutista y se descarta
+every	cada	distributivo universal
+everyone	todo el mundo	FRASE; 'todos/todas' ya cubierto por 'all'
+everything	todo	subsumido en 'all' (todo); sin forma nueva
+full	lleno,llena,llenos,llenas	adjetivo; 4 formas
+must	tengo que,tienes que,tiene que,hay que,debo,debe,deber	necesidad modal; FRASES ('tengo que', 'hay que') + formas de 'deber'. DECISIÓN: se incluye la perífrasis obligativa por ser el equivalente natural del 'must' absolutista
+never	nunca
+nothing	nada
+totally	totalmente	adverbio
+whole	entero,entera,enteros,enteras	sinónimo de 'entire'; mismas formas (subsumido)
