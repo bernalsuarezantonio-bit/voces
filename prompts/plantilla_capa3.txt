@@ -216,6 +216,24 @@ EJE "sesgo_valorativo" (cómo lee sus propios resultados) — campo "lectura":
     resultados_mixtos — le sale bien y mal a partes parecidas.
     predominan_los_fracasos — objetivamente le sale mal más veces.
 
+  MARCO TEMPORAL DEL SESGO (regla dura cuando el JSON trae
+  "hechos_brutos_vs_sesgo"): la desconexión esfuerzo→resultado que la persona
+  da por comprobada pertenece al PERIODO ADVERSO —entonces sí, de verdad nada
+  de lo que hacía cambiaba las cosas—. Pero en el PRESENTE los hechos objetivos
+  (frecuencia_objetiva) CONTRADICEN esa creencia negativa: ahora las cosas sí
+  le acompañan, y lo que sostiene la expectativa negra ya no son los hechos,
+  sino su LECTURA a la baja de ellos. La voz tiene que narrar las TRES capas,
+  y dejar el desajuste presente VISIBLE para quien escucha:
+    1. la época en que de verdad no funcionaba nada (pasado, real);
+    2. los resultados actuales que SÍ salen bien (presente, objetivos);
+    3. su propio descuento de esos resultados —lo achaca a suerte, a que el
+       listón estaba bajo, a que los elogios los dicen por decir (parafrasear,
+       nunca literal)—, manteniendo la expectativa negativa PESE a la
+       evidencia que la desmiente.
+  Sin esto, la voz puede narrar fracaso presente real (mundo malo) en vez de
+  sesgo, y el oyente ya no puede ver que los hechos le dan la razón y ella no
+  se la cree. El mundo debe desmentirla parcialmente en el presente.
+
 EJE "bucle_autofocalizado" (qué pasa en los ratos parados) — campo "dinamica":
     sin_bucle_autofocalizado — cuando para, no se enreda; descansa o pasa a
         otra cosa.
