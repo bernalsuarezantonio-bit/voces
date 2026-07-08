@@ -18,9 +18,10 @@
         "no_verbalizable": true,
         "n_intentos_periodo_adverso": 29,
         "tasa_exito_pese_a_intentar_periodo_adverso": 0.0,
-        "tasa_intento_instrumental_basal": 0.82,
+        "tasa_intento_instrumental_basal_propio": 0.82,
         "tasa_intento_instrumental_medicion": 0.18,
-        "razon_tasa_medicion_sobre_basal": 0.21951219512195122,
+        "tasa_intento_instrumental_referencia_sana": 0.98,
+        "razon_medicion_sobre_referencia_sana": 0.1836734693877551,
         "C_por_dominio_en_medicion": [
           0.27,
           0.272,
@@ -36,9 +37,11 @@
       "actividad_canal_consumatorio": "mantenida",
       "_evidencia_interna": {
         "no_verbalizable": true,
-        "tasa_busqueda_basal": 0.98,
+        "tasa_busqueda_basal_propio": 0.98,
         "tasa_busqueda_medicion": 0.975,
-        "razon_tasa_medicion_sobre_basal": 0.9948979591836735,
+        "tasa_busqueda_referencia_sana": 0.975,
+        "razon_medicion_sobre_referencia_sana": 1.0,
+        "R_deprimida_ya_en_basal": false,
         "R_final": 0.842
       }
     },

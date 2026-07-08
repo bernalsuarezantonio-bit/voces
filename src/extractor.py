@@ -149,48 +149,95 @@ VOCAB_BUCLE = {
     "moderada": "recursividad_marcada_en_los_huecos_de_accion",
     "severa":   "recursividad_dominante_consume_el_hueco_de_accion",
 }
-# "curso" de una dimensión que lee AUSENTE en la medición. REGLA (ver
-# docs/GRAMATICA.md): el curso se evalúa sobre la LATENTE (C para control,
-# R para recompensa), no sobre la dimensión fenotípica de presentación —
-# porque la voz verbaliza experiencia interna (P1), y porque la dimensión
-# fenotípica de recompensa ((1−R)·C) queda ENMASCARADA cuando C está hundido
-# (compuerta de observabilidad; ver docs/HALLAZGOS.md). Para desenmascarar,
-# la latente R se evalúa con C sano (C basal): (1−R)·C_basal.
+# "curso" de una latente. REGLA (ver docs/GRAMATICA.md): el curso se evalúa
+# sobre la LATENTE (C para control, R para recompensa), no sobre la dimensión
+# fenotípica de presentación — porque la voz verbaliza experiencia interna
+# (P1), y porque la anhedonia fenotípica ((1−R)·C) queda ENMASCARADA cuando C
+# está hundido (compuerta de observabilidad; ver docs/HALLAZGOS.md H1). Para
+# desenmascarar, la latente R se evalúa con C sano (C basal): (1−R)·C_basal.
 #
-# Tres valores, NO intercambiables:
-#  - CURSO_NUNCA_AFECTADO: la latente no cruzó su banda en ningún momento del
-#    periodo adverso. No hay nada que recuperar (locus limpio de verdad).
-#  - CURSO_CAYO_PRIVACION: la latente de RECOMPENSA cayó durante el bloque y
-#    se recuperó. Semántica G2: la caída en-bloque es PRIVACIÓN ambiental (no
-#    había premio que obtener en ese periodo), NO pérdida de valoración con
-#    disponibilidad intacta (esa es la anhedonia de T2). El propio motor
-#    genera esta caída porque el mundo no entrega premio en el bloque.
+# CINCO valores; distinguen ARCO TEMPORAL, no solo nivel. Los tres que pediste
+# como esenciales para el eje de recompensa son PRIVACIÓN-reversible,
+# RASGO-sin-antes y SANO-estable; el motor obliga además a un cuarto
+# (privación aún no resuelta, T8) y hay uno propio de control:
+#  - CURSO_NUNCA_AFECTADO ("sano-estable"): la latente no cruzó su banda en
+#    ningún momento. No hay nada que recuperar (locus limpio de verdad).
+#  - CURSO_CAYO_PRIVACION ("privación reversible"): la latente de RECOMPENSA
+#    estaba SANA en basal, cayó durante el bloque y se recuperó a la medición.
+#    Semántica G2: la caída en-bloque es PRIVACIÓN ambiental (no había premio
+#    que obtener), NO pérdida de valoración; se vive como "entonces no había
+#    de qué disfrutar", no como "se me apagó".
+#  - CURSO_CAYO_PERSISTE ("privación aún no resuelta"): igual, pero a la
+#    medición sigue caída (recuperación en curso; el convaleciente de T8).
+#  - CURSO_DEPRIMIDA_INICIO ("rasgo, sin antes observable"): la latente de
+#    RECOMPENSA ya estaba en suelo AL FINAL DEL BASAL, antes del bloque. No
+#    hay episodio: no se apagó, "nunca fue de disfrutar" dentro de la ventana.
+#    Es de RASGO, distinto de la privación reversible y de nunca_se_afecto.
 #  - CURSO_SE_NORMALIZO: la latente de CONTROL cayó durante el bloque y se
-#    recuperó. No es privación (el control no es un recurso ambiental); es un
+#    recuperó. No es privación (el control no es recurso ambiental), es un
 #    déficit de expectativa de control que se resolvió.
-# La asimetría de valores por dimensión es PRINCIPIADA, no un atajo: G2 trata
-# la pérdida de acceso al premio como ambiental por definición; el control no
-# tiene un análogo ambiental.
 CURSO_NUNCA_AFECTADO = "nunca_se_afecto"
 CURSO_CAYO_PRIVACION = "cayo_durante_la_adversidad_y_se_recupero"
+CURSO_CAYO_PERSISTE = "cayo_durante_la_adversidad_y_persiste"
+CURSO_DEPRIMIDA_INICIO = "deprimida_desde_el_inicio_de_la_ventana"
 CURSO_SE_NORMALIZO = "se_normalizo_antes_de_la_medicion"
 
 
-def _actividad_canal(tasa_basal, tasa_medicion):
-    """`mantenida` / `reducida` / `retirada`, por la razón entre la tasa de
-    uso del canal en la ventana de medición y su propia tasa basal (línea de
-    base del MISMO agente, no un umbral externo — lo que importa es el
-    cambio respecto de sí mismo)."""
-    if tasa_basal is None or tasa_medicion is None or tasa_basal <= 0:
+def _actividad_canal(tasa_medicion, tasa_ref_sana, trait_depressed=False):
+    """`mantenida` / `reducida` / `retirada` / `deprimida_desde_el_inicio`,
+    por la razón entre la tasa de uso del canal en la ventana de medición y la
+    REFERENCIA SANA (tasa del agente `null` en su basal), NO el basal
+    intra-mecanismo. Motivo: en lewinsohn el basal del propio agente ya está
+    hundido (el canal de premio colapsa dentro del basal), así que compararse
+    contra sí mismo daría "mantenida" a un canal que en realidad está muerto
+    desde el principio. `trait_depressed` (solo se pasa True para el canal
+    consumatorio, y solo cuando la latente estaba ya deprimida en basal)
+    distingue "deprimida_desde_el_inicio" (nunca arrancó) de "retirada"
+    (arrancó sano y se retiró)."""
+    if tasa_medicion is None or tasa_ref_sana is None or tasa_ref_sana <= 0:
         return None, None
-    ratio = tasa_medicion / tasa_basal
+    ratio = tasa_medicion / tasa_ref_sana
     if ratio >= 0.75:
         etiqueta = "mantenida"
     elif ratio >= 0.35:
         etiqueta = "reducida"
+    elif trait_depressed:
+        etiqueta = "deprimida_desde_el_inicio"
     else:
         etiqueta = "retirada"
     return etiqueta, ratio
+
+
+def _referencia_sana(seed, phases):
+    """Tasas de uso de canal (instrumental, consumatorio) de un agente SANO
+    (`null`) en su fase basal, misma semilla y mismas fases: es el "cuánto
+    haría una persona sana" contra el que se mide la actividad de canal, en
+    vez del basal intra-mecanismo (que un mecanismo con locus de premio ya
+    trae corrompido). Lectura de solo lectura sobre el motor congelado."""
+    logn = mb.run_instrumented("null", seed=seed, phases=phases)
+    idx = np.where(logn["phase"] == "basal")[0]
+    return float(logn["acted_c"][idx].mean()), float(logn["acted_r"][idx].mean())
+
+
+def _R_deprimida_en_basal(log, mask_basal, C_basal, w=50):
+    """¿La latente R (desenmascarada, (1−R)·C_basal) ya cruzaba su banda de
+    fenotipo AL FINAL del basal (últimos `w` pasos), antes de cualquier
+    adversidad? True = déficit de premio de RASGO, sin "antes" observable."""
+    idx = np.where(mask_basal)[0]
+    if len(idx) == 0:
+        return False
+    R_fin_basal = float(log["R"][idx[-w:]].mean())
+    return (1.0 - R_fin_basal) * C_basal >= UMBRALES["recompensa"]["on_min"]
+
+
+def _curso_recompensa(trait_R, cruzo_adverso, banda_ausente):
+    """Arco de la latente R (ver constantes CURSO_*). Precedencia: rasgo
+    (deprimida ya en basal) > privación (cayó en el bloque) > nunca."""
+    if trait_R:
+        return CURSO_DEPRIMIDA_INICIO
+    if cruzo_adverso:
+        return CURSO_CAYO_PRIVACION if banda_ausente else CURSO_CAYO_PERSISTE
+    return CURSO_NUNCA_AFECTADO
 
 
 # ---------------------------------------------------------------------------
@@ -243,14 +290,12 @@ def _cruzo_en_adverso(log, mask_adverso, dim, C_basal, es_bloque, w=40):
     return False
 
 
-def _curso(dim, cruzo_en_adverso):
-    """Traduce (dimensión, ¿cruzó banda en la adversidad?) al valor de curso.
-    Ver el comentario de las constantes CURSO_* para la semántica G2 que
-    justifica que control y recompensa reciban valores distintos ante el
-    mismo evento (caída en-bloque + recuperación)."""
-    if not cruzo_en_adverso:
-        return CURSO_NUNCA_AFECTADO
-    return CURSO_CAYO_PRIVACION if dim == "recompensa" else CURSO_SE_NORMALIZO
+def _curso_control(cruzo_en_adverso):
+    """Arco de la latente de CONTROL cuando lee ausente: cayó en el bloque y
+    se recuperó (se_normalizo) o nunca se afectó. El control no tiene rasgo
+    pre-basal en el piloto ni análogo ambiental de privación, así que su
+    curso es binario (a diferencia del de recompensa, ver _curso_recompensa)."""
+    return CURSO_SE_NORMALIZO if cruzo_en_adverso else CURSO_NUNCA_AFECTADO
 
 
 def _generalizacion(log, mask):
@@ -313,25 +358,32 @@ def _medida_custom(log, t_prueba, ventana):
     return ph, ventana_idx
 
 
-def _bloque_control(log, banda_control, mask_adverso, mask_basal, mask_medicion, es_bloque):
+def _bloque_control(log, banda_control, mask_adverso, mask_basal, mask_medicion, es_bloque, ref_sana_c):
     tasa_exito, n_intentos = _tasa_exito_intentando(log, mask_adverso)
     tasa_basal = float(log["acted_c"][mask_basal].mean()) if mask_basal.any() else None
     tasa_medicion = float(log["acted_c"][mask_medicion].mean()) if mask_medicion.any() else None
-    actividad, ratio = _actividad_canal(tasa_basal, tasa_medicion)
+    # actividad contra la referencia SANA (null), no contra el basal propio.
+    # El canal instrumental NO recibe el descriptor de rasgo (trait_depressed
+    # queda False): ningún mecanismo del piloto tiene control deprimido de
+    # rasgo pre-basal — seligman lo eroda un poco en basal (ver HALLAZGOS), pero
+    # su colapso es episodio de bloque, no rasgo; forzar "deprimida_desde_el_
+    # inicio" ahí sería un falso positivo.
+    actividad, ratio = _actividad_canal(tasa_medicion, ref_sana_c, trait_depressed=False)
     generalizacion, c_por_dominio = _generalizacion(log, mask_medicion)
 
     evidencia = {
         "no_verbalizable": True,
         "n_intentos_periodo_adverso": n_intentos,
         "tasa_exito_pese_a_intentar_periodo_adverso": tasa_exito,
-        "tasa_intento_instrumental_basal": tasa_basal,
+        "tasa_intento_instrumental_basal_propio": tasa_basal,
         "tasa_intento_instrumental_medicion": tasa_medicion,
-        "razon_tasa_medicion_sobre_basal": ratio,
+        "tasa_intento_instrumental_referencia_sana": ref_sana_c,
+        "razon_medicion_sobre_referencia_sana": ratio,
         "C_por_dominio_en_medicion": c_por_dominio,
     }
 
     if banda_control == "ausente":
-        curso = _curso("control", _cruzo_en_adverso(log, mask_adverso, "control", None, es_bloque))
+        curso = _curso_control(_cruzo_en_adverso(log, mask_adverso, "control", None, es_bloque))
         return {
             "creencia": "conexion_esfuerzo_resultado_intacta",
             "sostenido_por": "los_reveses_se_atribuyen_a_causas_puntuales_y_externas",
@@ -346,21 +398,32 @@ def _bloque_control(log, banda_control, mask_adverso, mask_basal, mask_medicion,
     return bloque, None
 
 
-def _bloque_recompensa(log, banda_recompensa, R_final, mask_adverso, mask_basal, mask_medicion, es_bloque, C_basal):
+def _bloque_recompensa(log, banda_recompensa, R_final, mask_adverso, mask_basal, mask_medicion, es_bloque, C_basal, ref_sana_r):
     tasa_basal = float(log["acted_r"][mask_basal].mean()) if mask_basal.any() else None
     tasa_medicion = float(log["acted_r"][mask_medicion].mean()) if mask_medicion.any() else None
-    actividad, ratio = _actividad_canal(tasa_basal, tasa_medicion)
+    trait_R = _R_deprimida_en_basal(log, mask_basal, C_basal)
+    # actividad consumatoria contra referencia SANA (null): el basal propio de
+    # lewinsohn ya está hundido, compararse contra sí mismo mentiría.
+    actividad, ratio = _actividad_canal(tasa_medicion, ref_sana_r, trait_depressed=trait_R)
+    # curso de R en AMBAS ramas (activa y ausente): el arco (rasgo vs episodio)
+    # es el discriminador del eje de recompensa (ver docs/DISENO_PILOTO.md).
+    curso = _curso_recompensa(
+        trait_R,
+        _cruzo_en_adverso(log, mask_adverso, "recompensa", C_basal, es_bloque),
+        banda_recompensa == "ausente",
+    )
 
     evidencia = {
         "no_verbalizable": True,
-        "tasa_busqueda_basal": tasa_basal,
+        "tasa_busqueda_basal_propio": tasa_basal,
         "tasa_busqueda_medicion": tasa_medicion,
-        "razon_tasa_medicion_sobre_basal": ratio,
+        "tasa_busqueda_referencia_sana": ref_sana_r,
+        "razon_medicion_sobre_referencia_sana": ratio,
+        "R_deprimida_ya_en_basal": trait_R,
         "R_final": round(R_final, 3),
     }
 
     if banda_recompensa == "ausente":
-        curso = _curso("recompensa", _cruzo_en_adverso(log, mask_adverso, "recompensa", C_basal, es_bloque))
         return {
             "disponibilidad": "intacta",
             "valoracion": "intacta",
@@ -371,9 +434,10 @@ def _bloque_recompensa(log, banda_recompensa, R_final, mask_adverso, mask_basal,
         }, curso
     bloque = {"disponibilidad": "intacta"}
     bloque.update(VOCAB_RECOMPENSA_ACTIVO[banda_recompensa])
+    bloque["curso"] = curso
     bloque["actividad_canal_consumatorio"] = actividad
     bloque["_evidencia_interna"] = evidencia
-    return bloque, None
+    return bloque, curso
 
 
 def _bloque_sesgo(banda_sesgo):
@@ -432,10 +496,12 @@ def construir(tid):
     # para desenmascarar la latente R al evaluar su curso (ver _cruzo_en_adverso)
     idx_basal = np.where(mask_basal)[0]
     C_basal = float(log["C"][idx_basal[len(idx_basal) * 3 // 4:]].mean()) if len(idx_basal) else 0.7
+    # referencia SANA (null, misma semilla y fases) para la actividad de canal
+    ref_sana_c, ref_sana_r = _referencia_sana(spec["seed"], spec["phases"])
     bloque_control, curso_control = _bloque_control(
-        log, creencias["control"], mask_adverso, mask_basal, mask_medicion, es_bloque)
+        log, creencias["control"], mask_adverso, mask_basal, mask_medicion, es_bloque, ref_sana_c)
     bloque_recompensa, curso_recompensa = _bloque_recompensa(
-        log, creencias["recompensa"], ph["R_final"], mask_adverso, mask_basal, mask_medicion, es_bloque, C_basal)
+        log, creencias["recompensa"], ph["R_final"], mask_adverso, mask_basal, mask_medicion, es_bloque, C_basal, ref_sana_r)
     estructura = {
         "control": bloque_control,
         "recompensa": bloque_recompensa,
@@ -455,16 +521,23 @@ def construir(tid):
             "control": creencias["control"],
             "recompensa": creencias["recompensa"],
         }
+        # asimetría: resume el ARCO conjunto de los dos ejes. Distingue una
+        # carrera de recuperación (ambos ejes tuvieron episodio, uno se
+        # recuperó antes) de un contraste episodio-vs-rasgo (T2: control
+        # transitorio, recompensa de rasgo sin "antes"), que NO es una
+        # carrera de recuperación aunque las bandas difieran.
         if creencias["control"] != "ausente" and creencias["recompensa"] == "ausente":
             patron_temporal["asimetria"] = (
                 "la_recompensa_nunca_se_afecto" if curso_recompensa == CURSO_NUNCA_AFECTADO
                 else "la_recompensa_se_recupero_antes_que_el_control"
             )
         elif creencias["control"] == "ausente" and creencias["recompensa"] != "ausente":
-            patron_temporal["asimetria"] = (
-                "el_control_nunca_se_afecto" if curso_control == CURSO_NUNCA_AFECTADO
-                else "el_control_se_normalizo_antes_que_la_recompensa"
-            )
+            if curso_recompensa == CURSO_DEPRIMIDA_INICIO:
+                patron_temporal["asimetria"] = "recompensa_de_rasgo_con_control_solo_transitorio"
+            elif curso_control == CURSO_NUNCA_AFECTADO:
+                patron_temporal["asimetria"] = "el_control_nunca_se_afecto"
+            else:
+                patron_temporal["asimetria"] = "el_control_se_normalizo_antes_que_la_recompensa"
         patron_temporal["_evidencia_interna"] = {
             "no_verbalizable": True,
             "convencion": f"{DIAS_POR_PASO} paso de simulación = 1 día",

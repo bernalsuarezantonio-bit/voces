@@ -79,3 +79,42 @@ pregunta se deja planteada, no zanjada.
 
 Sin acción sobre el motor (congelado) ni sobre el set (ver
 `docs/DISENO_PILOTO.md`: el piloto no necesita anhedonia severa).
+
+## H3 — En lewinsohn, R colapsa DENTRO del basal: anhedonia de rasgo sin "antes"
+
+Trazado de la latente R de lewinsohn puro (locus = recompensa), mundo bloque,
+seed 7, por tramos:
+
+| tramo | R | referencia sana (null, seed 7) |
+|---|---|---|
+| inicial (t0–10) | 0.578 | 0.700 |
+| basal 1er cuarto (t0–50) | 0.277 | 0.737 |
+| basal 2º cuarto (t50–100) | 0.105 | 0.890 |
+| basal 3º–4º cuarto (t100–200) | 0.105 | ~0.865 |
+| bloque adverso (t200–399) | 0.099 | 0.132 |
+| final (medición) | 0.110 | 0.806 |
+
+R parte de ~0.58 y **se hunde al suelo ambiental (~0.10) hacia t≈75–100,
+dentro del propio basal**, mucho antes de la adversidad (t=200). No cae
+durante el bloque: ya estaba en el suelo. Estable en 20/20 semillas (0–19): el
+hundimiento (R<0.20) ocurre siempre en fase basal (el más tardío en t=78),
+nunca durante el bloque.
+
+Contraste con el sano (null): su R sube a ~0.87 en basal, cae SOLO durante el
+bloque (privación) y se recupera. El sano tiene un "antes"; lewinsohn no.
+
+Consecuencia (implementada): la anhedonia de lewinsohn es de **RASGO** —no
+tiene episodio observable dentro de la ventana—, cualitativamente distinta de
+la privación reversible del bloque. Por eso el `curso` de R en T2 es
+`deprimida_desde_el_inicio_de_la_ventana` (no `cayo_..._se_recupero`), su
+`actividad_canal_consumatorio` es `deprimida_desde_el_inicio` (medida contra
+la referencia sana, no contra el basal ya hundido del propio agente), y su
+`asimetria` es `recompensa_de_rasgo_con_control_solo_transitorio` (no una
+carrera de recuperación). Lo que se vive como "nunca he sido de disfrutar",
+no como "se me apagó".
+
+Nota de diseño: el basal de este motor (200 pasos) es lo bastante largo para
+que un locus de premio agote su fenotipo DENTRO de él. Es decir, para
+lewinsohn la "línea de base" ya es patológica — de ahí que la actividad de
+canal deba medirse contra un agente sano externo (null), no contra el basal
+propio (H1/H3 juntas motivan esa regla). Sin acción sobre el motor.

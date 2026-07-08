@@ -17,9 +17,10 @@
         "no_verbalizable": true,
         "n_intentos_periodo_adverso": 60,
         "tasa_exito_pese_a_intentar_periodo_adverso": 0.0,
-        "tasa_intento_instrumental_basal": 0.955,
+        "tasa_intento_instrumental_basal_propio": 0.955,
         "tasa_intento_instrumental_medicion": 0.98,
-        "razon_tasa_medicion_sobre_basal": 1.0261780104712042,
+        "tasa_intento_instrumental_referencia_sana": 0.955,
+        "razon_medicion_sobre_referencia_sana": 1.0261780104712042,
         "C_por_dominio_en_medicion": [
           0.878,
           0.936,
@@ -31,12 +32,15 @@
       "disponibilidad": "intacta",
       "busqueda": "abandono_progresivo",
       "valoracion": "indiferencia_con_extraneza",
+      "curso": "cayo_durante_la_adversidad_y_persiste",
       "actividad_canal_consumatorio": "retirada",
       "_evidencia_interna": {
         "no_verbalizable": true,
-        "tasa_busqueda_basal": 0.955,
+        "tasa_busqueda_basal_propio": 0.955,
         "tasa_busqueda_medicion": 0.12,
-        "razon_tasa_medicion_sobre_basal": 0.1256544502617801,
+        "tasa_busqueda_referencia_sana": 0.955,
+        "razon_medicion_sobre_referencia_sana": 0.1256544502617801,
+        "R_deprimida_ya_en_basal": false,
         "R_final": 0.181
       }
     },

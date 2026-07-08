@@ -316,13 +316,16 @@ Rama activa (banda leve/moderada/severa) — `VOCAB_CONTROL_ACTIVO`:
 
 Rama sana (banda ausente): `creencia: conexion_esfuerzo_resultado_intacta`,
 `sostenido_por: los_reveses_se_atribuyen_a_causas_puntuales_y_externas`,
-`curso` ∈ {nunca_se_afecto, cayo_durante_la_adversidad_y_se_recupero,
-se_normalizo_antes_de_la_medicion} — ver más abajo, sección "`curso`".
+`curso` ∈ {nunca_se_afecto, se_normalizo_antes_de_la_medicion} — el control
+solo se reporta con `curso` en la rama sana, y su arco es binario (nunca / se
+normalizó): no hay rasgo de control pre-basal en el piloto ni análogo
+ambiental de privación (ver sección "`curso`").
 
 En ambas ramas, además: `generalizacion` (solo rama activa) ∈
 {generalizado_a_todas_las_areas, localizado_en_algunas_areas}, y
 `actividad_canal_instrumental` ∈ {mantenida, reducida, retirada} — ver
-sección anterior.
+sección "actividad de canal". El canal instrumental NO recibe el descriptor
+`deprimida_desde_el_inicio` (es exclusivo del consumatorio; ver allí).
 
 ### recompensa
 
@@ -335,14 +338,22 @@ Rama activa — `VOCAB_RECOMPENSA_ACTIVO`:
 | severa | abandonada | extraneza_tambien_ausente |
 
 Rama sana: `disponibilidad: intacta`, `valoracion: intacta`,
-`sostenido_por: el_interes_se_mantiene_sin_necesitar_mas_esfuerzo`, `curso`
-∈ {nunca_se_afecto, cayo_durante_la_adversidad_y_se_recupero,
-se_normalizo_antes_de_la_medicion} — ver más abajo. `curso` de recompensa
-usa la latente R desenmascarada (regla de latentes, más abajo).
+`sostenido_por: el_interes_se_mantiene_sin_necesitar_mas_esfuerzo`.
+
+A diferencia de control, **recompensa lleva `curso` en AMBAS ramas** (activa
+y sana): el arco (rasgo vs. episodio) es el discriminador del eje de premio
+(ver `docs/DISENO_PILOTO.md`), y en la rama activa distingue una anhedonia de
+rasgo (T2) de una privación aún no resuelta (T8). `curso` ∈ {nunca_se_afecto,
+cayo_durante_la_adversidad_y_se_recupero, cayo_durante_la_adversidad_y_persiste,
+deprimida_desde_el_inicio_de_la_ventana}, evaluado sobre la latente R
+desenmascarada (regla de latentes, más abajo).
+
 `disponibilidad: intacta` aparece SIEMPRE (en las dos ramas): el mundo de
-este piloto no modela privación de recompensa, solo pérdida de valoración —
-distinción central de G2. `actividad_canal_consumatorio` ∈ {mantenida,
-reducida, retirada} en ambas ramas.
+este piloto no modela privación de recompensa PERMANENTE, solo pérdida de
+valoración; la privación TRANSITORIA del bloque la captura `curso`, no
+`disponibilidad`. Distinción central de G2. `actividad_canal_consumatorio` ∈
+{mantenida, reducida, retirada, **deprimida_desde_el_inicio**} — el cuarto
+valor es exclusivo de este canal (ver sección "actividad de canal").
 
 ### sesgo_valorativo (`lectura`) — `VOCAB_SESGO`
 
@@ -429,55 +440,106 @@ control, R para recompensa). Dos razones:
    T1/T3/T5 — falso: R cayó a mínimos ~0.07–0.09 durante el bloque. Para
    desenmascarar, la latente R se evalúa con C sano: `(1−R)·C_basal`.
 
-### `curso`: tres valores
+### Regla: actividad de canal se mide contra REFERENCIA SANA, no contra basal
 
-Cuando `control` o `recompensa` leen "ausente" en la medición,
-`estructura_experiencia` (bloque sano de esa dimensión) añade `curso` ∈
-{nunca_se_afecto, cayo_durante_la_adversidad_y_se_recupero,
-se_normalizo_antes_de_la_medicion}. Criterio: ¿la latente (desenmascarada)
-cruzó su banda de fenotipo (`on_min`) en algún bloque del periodo adverso?
+`actividad_canal_instrumental` y `actividad_canal_consumatorio` NO se comparan
+contra el basal del propio agente, sino contra la tasa de uso de ese canal en
+un agente SANO (`null`, misma semilla y fases, fase basal). Motivo: en un
+mecanismo con locus de premio (lewinsohn/T2) el canal consumatorio ya está
+hundido DENTRO del basal (R colapsa al suelo ambiental hacia t≈75–100, antes
+de cualquier adversidad; ver `docs/HALLAZGOS.md` H3). Compararse contra el
+propio basal daría "mantenida" a un canal que en realidad lleva muerto desde
+el inicio de la ventana — el descriptor mentiría. Contra la referencia sana,
+el canal consumatorio de T2 (0.09 vs ~0.96 del sano) es correctamente muy
+bajo.
 
-- **nunca_se_afecto**: no la cruzó. No hay nada que recuperar (locus limpio
-  de verdad). Único caso en el piloto: T7 (sin adversidad), ambas
-  dimensiones.
-- **cayo_durante_la_adversidad_y_se_recupero** (solo recompensa): R cruzó
-  durante el bloque y se recuperó. Semántica **G2**: la caída en-bloque es
-  PRIVACIÓN ambiental — no había premio que obtener en ese periodo (el mundo
-  no responde) —, NO pérdida de valoración con disponibilidad intacta (esa
-  es la anhedonia de T2). Se narra como circunstancia del periodo ("entonces
-  no había mucho de lo que disfrutar"), no como secuela. En el piloto:
-  recompensa de T1/T3/T4/T5/T6.
-- **se_normalizo_antes_de_la_medicion** (solo control): C cayó durante el
-  bloque y se recuperó. No es privación (el control no es un recurso
-  ambiental que el mundo reparta), es un déficit de expectativa de control
-  que se resolvió. En el piloto: control de T2/T4/T6/T8.
+Valores: `{mantenida, reducida, retirada, deprimida_desde_el_inicio}` según la
+razón medición/referencia-sana (≥0.75 mantenida; ≥0.35 reducida; por debajo:
+`deprimida_desde_el_inicio` si la latente ya estaba deprimida en basal — solo
+aplica al **canal consumatorio**; `retirada` en otro caso). El canal
+instrumental no usa `deprimida_desde_el_inicio`: seligman eroda algo el
+control en basal (ver H3), pero su colapso es de episodio (bloque), no de
+rasgo, y forzar ese descriptor sería falso positivo.
 
-La asimetría de valores entre control y recompensa ante el MISMO evento
-(caída en-bloque + recuperación) es principiada, no un atajo: G2 trata la
-pérdida de acceso al premio como ambiental por definición; el control no
-tiene análogo ambiental. Es exactamente la distinción que el motor codifica
-—el premio del bloque cae porque el mundo no lo entrega— y que la capa
-narrativa debe poder oír.
+### Regla: `curso` se evalúa sobre LATENTES; las bandas sobre el fenotipo
+
+Las **bandas de presentación** (`creencias.*`) se leen de la dimensión
+FENOTÍPICA tal como la mide el motor madre. El **`curso`** —el arco temporal
+de la dimensión— se evalúa sobre la LATENTE (C para control, R para
+recompensa). Dos razones:
+
+1. La voz verbaliza experiencia interna (P1): el curso es una afirmación
+   sobre lo que le pasó a la persona por dentro, no sobre lo que un
+   instrumento habría puntuado en un momento dado.
+2. La anhedonia fenotípica `(1−R)·C` está ENMASCARADA cuando C está hundido
+   (`docs/HALLAZGOS.md` H1): un déficit latente real de R se lee como cero
+   mientras el control esté colapsado. Para desenmascarar, la latente R se
+   evalúa con C sano: `(1−R)·C_basal`.
+
+### `curso`: cinco valores (arco temporal de la latente)
+
+`control` reporta `curso` solo en su rama sana (arco binario). `recompensa`
+lo reporta en AMBAS ramas (el arco rasgo-vs-episodio es el discriminador del
+eje de premio; ver `docs/DISENO_PILOTO.md`). Criterios sobre la latente
+desenmascarada: ¿estaba ya sobre `on_min` AL FINAL DEL BASAL? ¿cruzó `on_min`
+durante el bloque? ¿está ausente a la medición?
+
+- **nunca_se_afecto** (sano-estable): la latente no cruzó su banda en ningún
+  momento. Piloto: T7 (sin adversidad), ambos ejes.
+- **cayo_durante_la_adversidad_y_se_recupero** (privación reversible, solo
+  recompensa): R sana en basal, cayó en el bloque, recuperada a la medición.
+  Semántica **G2**: caída en-bloque = PRIVACIÓN ambiental (no había premio
+  que obtener), NO pérdida de valoración. Se narra "entonces no había de qué
+  disfrutar", no "se me apagó". Piloto: recompensa de T1/T3/T4/T5/T6.
+- **cayo_durante_la_adversidad_y_persiste** (privación aún no resuelta, solo
+  recompensa): igual, pero a la medición sigue caída (recuperación en curso).
+  Piloto: recompensa de **T8** (el convaleciente; ver `docs/T8_detalle.md`).
+- **deprimida_desde_el_inicio_de_la_ventana** (rasgo, sin "antes", solo
+  recompensa): R ya estaba en suelo AL FINAL DEL BASAL, antes del bloque. No
+  hay episodio. Se vive como "nunca he sido de disfrutar", no como "se me
+  apagó". Distinto de `nunca_se_afecto` (esa NO cruzó banda; esta SÍ, pero
+  desde antes de cualquier adversidad observable) y de la privación
+  reversible (esa tuvo un "antes" sano). Piloto: recompensa de **T2**.
+- **se_normalizo_antes_de_la_medicion** (solo control): C cayó en el bloque y
+  se recuperó. No es privación (el control no es recurso ambiental); es un
+  déficit de expectativa de control que se resolvió. Piloto: control de
+  T2/T4/T6/T8.
+
+La diferencia semántica clave (pedida explícitamente): un R en suelo desde el
+basal se vive como **"nunca he sido de disfrutar"** (rasgo), no como **"se me
+apagó"** (privación/episodio). La razón por la que control y recompensa
+reciben valores distintos ante una caída-en-bloque es principiada: G2 trata la
+pérdida de acceso al premio como ambiental por definición; el control no tiene
+análogo ambiental.
 
 ### `asimetria`
 
-Cuando `control` y `recompensa` tienen bandas distintas entre sí (una activa,
-otra ausente), `patron_temporal` añade `asimetria`, derivada del `curso` de
-la que lee "ausente" ∈ {la_recompensa_nunca_se_afecto,
-la_recompensa_se_recupero_antes_que_el_control, el_control_nunca_se_afecto,
-el_control_se_normalizo_antes_que_la_recompensa}. Dos ejes opuestos y ambos
-reales en el piloto:
+Cuando `control` y `recompensa` difieren (una activa, otra ausente),
+`patron_temporal` añade `asimetria`. Distingue una CARRERA DE RECUPERACIÓN
+(ambos ejes tuvieron episodio; uno se recuperó antes) de un contraste
+EPISODIO-vs-RASGO (que no es una carrera). Valores ∈
+{la_recompensa_nunca_se_afecto, la_recompensa_se_recupero_antes_que_el_control,
+el_control_nunca_se_afecto, el_control_se_normalizo_antes_que_la_recompensa,
+recompensa_de_rasgo_con_control_solo_transitorio}:
 
-- **T1/T3/T5** (locus en control): recompensa ausente con curso
-  `cayo_...privacion`, control aún activo → `la_recompensa_se_recupero_antes_
-  que_el_control`. La privación de premio se levantó al volver el mundo; el
-  déficit de control persiste (es el locus).
-- **T8** (recuperación sana, único del set) y **T2** (locus en recompensa):
-  control ausente con curso `se_normalizo`, recompensa aún activa →
-  `el_control_se_normalizo_antes_que_la_recompensa`. Lo instrumental se
-  recuperó primero; la capacidad hedónica va rezagada (T8, el
-  "convaleciente") o es el locus que no cede (T2). Ver `docs/T8_detalle.md`.
+- **T1/T3/T5** (locus control): recompensa ausente con curso privación-
+  recuperada, control aún activo → `la_recompensa_se_recupero_antes_que_el_
+  control`. La privación de premio se levantó al volver el mundo; el control
+  persiste (es el locus).
+- **T8** (recuperación sana): control ausente (se_normalizó), recompensa aún
+  activa con curso `cayo_...persiste` → `el_control_se_normalizo_antes_que_la_
+  recompensa`. Carrera de recuperación real: ambos ejes cayeron en el bloque,
+  el control se recuperó primero, la capacidad hedónica va rezagada (el
+  convaleciente).
+- **T2** (locus recompensa, RASGO): control ausente (episodio transitorio
+  resuelto), recompensa activa con curso `deprimida_desde_el_inicio` →
+  `recompensa_de_rasgo_con_control_solo_transitorio`. **NO** es una carrera de
+  recuperación: la recompensa nunca estuvo "arriba" dentro de la ventana, no
+  hay recuperación pendiente. Por eso NO se usa aquí
+  `el_control_se_normalizo_antes_que_la_recompensa` (que implicaría que la
+  recompensa está recuperándose, como en T8) — la distinción T2/T8 es
+  justamente el punto del eje de arco (ver `docs/DISENO_PILOTO.md`).
 
-(Las variantes `..._nunca_se_afecto` quedan en el vocabulario para
-trayectorias sin privación previa de la dimensión ausente; no se dan en el
-piloto porque toda adversidad de bloque afecta a ambas latentes.)
+(Las variantes `..._nunca_se_afecto` quedan para trayectorias sin adversidad
+previa del eje ausente; no se dan en el piloto salvo T7, que no entra aquí
+porque no tiene disociación entre ejes.)

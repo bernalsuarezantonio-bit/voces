@@ -17,9 +17,10 @@
         "no_verbalizable": true,
         "n_intentos_periodo_adverso": 68,
         "tasa_exito_pese_a_intentar_periodo_adverso": 0.0,
-        "tasa_intento_instrumental_basal": 0.935,
+        "tasa_intento_instrumental_basal_propio": 0.935,
         "tasa_intento_instrumental_medicion": 0.97,
-        "razon_tasa_medicion_sobre_basal": 1.0374331550802138,
+        "tasa_intento_instrumental_referencia_sana": 0.98,
+        "razon_medicion_sobre_referencia_sana": 0.9897959183673469,
         "C_por_dominio_en_medicion": [
           0.847,
           0.864,
@@ -31,12 +32,15 @@
       "disponibilidad": "intacta",
       "busqueda": "abandono_progresivo",
       "valoracion": "indiferencia_con_extraneza",
-      "actividad_canal_consumatorio": "mantenida",
+      "curso": "deprimida_desde_el_inicio_de_la_ventana",
+      "actividad_canal_consumatorio": "deprimida_desde_el_inicio",
       "_evidencia_interna": {
         "no_verbalizable": true,
-        "tasa_busqueda_basal": 0.12,
+        "tasa_busqueda_basal_propio": 0.12,
         "tasa_busqueda_medicion": 0.09,
-        "razon_tasa_medicion_sobre_basal": 0.75,
+        "tasa_busqueda_referencia_sana": 0.975,
+        "razon_medicion_sobre_referencia_sana": 0.09230769230769231,
+        "R_deprimida_ya_en_basal": true,
         "R_final": 0.11
       }
     },
@@ -65,7 +69,7 @@
       "control": "ausente",
       "recompensa": "moderada"
     },
-    "asimetria": "el_control_se_normalizo_antes_que_la_recompensa",
+    "asimetria": "recompensa_de_rasgo_con_control_solo_transitorio",
     "_evidencia_interna": {
       "no_verbalizable": true,
       "convencion": "1 paso de simulación = 1 día",

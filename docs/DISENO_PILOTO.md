@@ -63,3 +63,42 @@ tiene que ser la cualidad, que es justo lo que se quiere validar.
 Corolario para la lectura de resultados: si los jueces confunden T1 y T2, el
 fallo es de la gramática (no traduce la diferencia de locus a lenguaje
 distinguible), no de "falta de severidad" en T2.
+
+## Dos ejes, no uno: locus Y arco temporal (confound a vigilar)
+
+T1 y T2 difieren en DOS cosas a la vez, no solo en el locus:
+
+- **Locus** (qué eje está roto): T1 control, T2 recompensa.
+- **Arco temporal** (la forma de la historia): **T1 tiene un episodio
+  recuperado en el eje de premio** — su recompensa cayó por privación durante
+  el bloque y volvió (`curso: cayo_durante_la_adversidad_y_se_recupero`),
+  mientras el control quedó como secuela persistente. **T2 es anhedonia de
+  RASGO pre-basal** — su recompensa nunca estuvo online dentro de la ventana
+  (`curso: deprimida_desde_el_inicio_de_la_ventana`; ver `docs/HALLAZGOS.md`
+  H3), mientras su control solo tuvo un bache transitorio ya resuelto.
+
+Esa diferencia de arco **no fue elegida**: es un hecho del motor congelado
+(lewinsohn agota su fenotipo de premio dentro del basal; seligman deja el
+control como secuela). Se registra porque tiene una **consecuencia para el
+análisis de agrupación**: que los jueces separen T1 de T2 **no implica por sí
+solo** que hayan captado el mecanismo (el locus). Podrían estar separando por
+el ARCO (episodio-con-recuperación vs. rasgo-plano) sin leer el locus en
+absoluto — dos rutas distintas al mismo agrupamiento.
+
+El set completo **desconfunde** los dos ejes, y por eso el análisis debe
+leerse en ambos:
+
+- **T6 y T8 aportan arco SIN patología de rasgo**: T6 es el sano que atravesó
+  adversidad (episodio de privación recuperado en ambos ejes, sin secuela);
+  T8 es el convaleciente (episodio con recuperación asimétrica, control antes
+  que recompensa). Ambos tienen "historia con antes y después" sin ser un
+  locus de mecanismo.
+- Comparar T1/T2 (mecanismo) contra T6/T8 (arco sano) permite ver si los
+  jueces leen el LOCUS o solo el ARCO.
+
+Regla de lectura: **el análisis de agrupación se interpreta en dos ejes
+—locus y arco—, no se asume que separar T1 de T2 = captar mecanismo.** Una
+validación fuerte del mapeo (P5) requiere que la coordenada recuperada sea el
+locus, discriminado del arco; el set está construido para que ese
+desconfundido sea posible. (Esto NO se comunica a los jueces: es marco de
+análisis, no instrucción de la prueba ciega.)
