@@ -8,27 +8,72 @@
     "bucle_autofocalizado": "ausente"
   },
   "estructura_experiencia": {
+    "control": {
+      "creencia": "conexion_esfuerzo_resultado_intacta",
+      "sostenido_por": "los_reveses_se_atribuyen_a_causas_puntuales_y_externas",
+      "actividad_canal_instrumental": "mantenida",
+      "_evidencia_interna": {
+        "no_verbalizable": true,
+        "n_intentos_periodo_adverso": 68,
+        "tasa_exito_pese_a_intentar_periodo_adverso": 0.0,
+        "tasa_intento_instrumental_basal": 0.935,
+        "tasa_intento_instrumental_medicion": 0.97,
+        "razon_tasa_medicion_sobre_basal": 1.0374331550802138,
+        "C_por_dominio_en_medicion": [
+          0.847,
+          0.864,
+          0.86
+        ]
+      }
+    },
     "recompensa": {
-      "inventario_disponibilidad": {
-        "tasa_busqueda": 0.09,
-        "recompensa_ambiental_disponible": true
-      },
-      "valoracion": {
-        "nivel_final": 0.11
+      "disponibilidad": "intacta",
+      "busqueda": "abandono_progresivo",
+      "valoracion": "indiferencia_con_extraneza",
+      "actividad_canal_consumatorio": "mantenida",
+      "_evidencia_interna": {
+        "no_verbalizable": true,
+        "tasa_busqueda_basal": 0.12,
+        "tasa_busqueda_medicion": 0.09,
+        "razon_tasa_medicion_sobre_basal": 0.75,
+        "R_final": 0.11
+      }
+    },
+    "sesgo_valorativo": {
+      "lectura": "acorde_a_los_hechos",
+      "_evidencia_interna": {
+        "no_verbalizable": true,
+        "banda": "ausente"
+      }
+    },
+    "bucle_autofocalizado": {
+      "dinamica": "sin_bucle_autofocalizado",
+      "hueco_de_accion": "se_resuelve_sin_rumiar",
+      "_evidencia_interna": {
+        "no_verbalizable": true,
+        "fraccion_pasos_sin_actuar_periodo_posterior": 0.091,
+        "delta_control_medio_por_paso_en_hueco": 0.0
       }
     }
   },
   "patron_temporal": {
     "forma": "bloque",
-    "inicio_periodo_adverso": 200,
-    "fin_periodo_adverso": 399,
-    "paso_de_medicion": [
-      800,
-      999
-    ],
+    "duracion_periodo_adverso": "unos 7 meses",
+    "tiempo_desde_fin_de_adversidad_hasta_medicion": "un año y medio",
     "estado_recuperacion": {
       "control": "ausente",
       "recompensa": "moderada"
+    },
+    "asimetria": "el_control_se_normalizo_antes_que_la_recompensa",
+    "_evidencia_interna": {
+      "no_verbalizable": true,
+      "convencion": "1 paso de simulación = 1 día",
+      "inicio_periodo_adverso_paso": 200,
+      "fin_periodo_adverso_paso": 399,
+      "paso_de_medicion": [
+        800,
+        999
+      ]
     }
   }
 }

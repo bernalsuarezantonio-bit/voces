@@ -7,8 +7,63 @@
     "sesgo_valorativo": "ausente",
     "bucle_autofocalizado": "ausente"
   },
-  "estructura_experiencia": {},
+  "estructura_experiencia": {
+    "control": {
+      "creencia": "conexion_esfuerzo_resultado_intacta",
+      "sostenido_por": "los_reveses_se_atribuyen_a_causas_puntuales_y_externas",
+      "actividad_canal_instrumental": "mantenida",
+      "_evidencia_interna": {
+        "no_verbalizable": true,
+        "n_intentos_periodo_adverso": 198,
+        "tasa_exito_pese_a_intentar_periodo_adverso": 0.8686868686868687,
+        "tasa_intento_instrumental_basal": 0.98,
+        "tasa_intento_instrumental_medicion": 0.96,
+        "razon_tasa_medicion_sobre_basal": 0.9795918367346939,
+        "C_por_dominio_en_medicion": [
+          0.838,
+          0.913,
+          0.885
+        ]
+      }
+    },
+    "recompensa": {
+      "disponibilidad": "intacta",
+      "valoracion": "intacta",
+      "sostenido_por": "el_interes_se_mantiene_sin_necesitar_mas_esfuerzo",
+      "actividad_canal_consumatorio": "mantenida",
+      "_evidencia_interna": {
+        "no_verbalizable": true,
+        "tasa_busqueda_basal": 0.975,
+        "tasa_busqueda_medicion": 0.97,
+        "razon_tasa_medicion_sobre_basal": 0.9948717948717949,
+        "R_final": 0.864
+      }
+    },
+    "sesgo_valorativo": {
+      "lectura": "acorde_a_los_hechos",
+      "_evidencia_interna": {
+        "no_verbalizable": true,
+        "banda": "ausente"
+      }
+    },
+    "bucle_autofocalizado": {
+      "dinamica": "sin_bucle_autofocalizado",
+      "hueco_de_accion": "se_resuelve_sin_rumiar",
+      "_evidencia_interna": {
+        "no_verbalizable": true,
+        "fraccion_pasos_sin_actuar_periodo_posterior": 0.0,
+        "delta_control_medio_por_paso_en_hueco": 0.0
+      }
+    }
+  },
   "patron_temporal": {
-    "forma": "sin_periodo_adverso"
+    "forma": "sin_periodo_adverso",
+    "_evidencia_interna": {
+      "no_verbalizable": true,
+      "paso_de_medicion": [
+        800,
+        999
+      ]
+    }
   }
 }

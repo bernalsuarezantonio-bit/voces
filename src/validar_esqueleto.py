@@ -1,10 +1,19 @@
 """
 Validador de la capa 1 · comprueba, sobre los JSON ya escritos en
-`outputs/T*.json`, que (a) cada banda activa trae los elementos
-estructurales que exige `docs/GRAMATICA.md` y (b) no se filtró vocabulario
-clínico ni el nombre de ningún mecanismo. No corre el motor ni conoce
-`mapping.json` (deliberado: valida exactamente lo que vería la capa
-narrativa, ciega al mecanismo).
+`outputs/T*.json`, que:
+
+  (a) cada dimensión trae su bloque en `estructura_experiencia` —incluidas
+      las SANAS, declaradas en positivo (P1/corrección de inspección)—,
+      con los descriptores cualitativos que exige `docs/GRAMATICA.md`;
+  (b) NINGÚN número ni booleano se cuela fuera de `_evidencia_interna`
+      (todo lo que ve la capa narrativa es vocabulario cerrado, no
+      métricas — chequeo mecánico de P1);
+  (c) `patron_temporal` está en tiempo humano, nunca en pasos de
+      simulación, fuera de `_evidencia_interna`;
+  (d) no se filtró vocabulario clínico ni el nombre de ningún mecanismo.
+
+No corre el motor ni conoce `mapping.json` (deliberado: valida exactamente
+lo que vería la capa narrativa, ciega al mecanismo).
 
 Uso: `python3 validar_esqueleto.py` (recorre outputs/T1.json .. T8.json).
 Sale con código 1 si algún fichero falla.
@@ -31,11 +40,12 @@ PROHIBIDO = [
     "mecanismo", "indefension", "indefensión", "esquema latente",
 ]
 
-REQUERIDOS_POR_DIMENSION = {
-    "control": ["esfuerzo_repetido", "desconexion_esfuerzo_resultado", "creencia_generalizada"],
-    "recompensa": ["inventario_disponibilidad", "valoracion"],
-    "bucle_autofocalizado": ["huecos_de_accion", "erosion_en_el_hueco", "foco"],
-}
+# Dimensiones que SIEMPRE deben traer bloque en estructura_experiencia
+# (sanas incluidas — se declaran en positivo, no se omiten).
+DIMENSIONES_ESPERADAS = ["control", "recompensa", "sesgo_valorativo", "bucle_autofocalizado"]
+
+EVIDENCIA_KEY = "_evidencia_interna"
+NO_VERBALIZABLE_KEY = "no_verbalizable"
 
 
 def _strings(obj):
@@ -58,29 +68,42 @@ def _chequea_lexico(data, errores):
         errores.append(f"léxico prohibido presente: {hallados}")
 
 
+def _chequea_sin_numeros_fuera_de_evidencia(obj, ruta, errores):
+    """P1: nada verbalizable puede ser una métrica. Cualquier int/float (o
+    bool, que en este esquema tampoco se usa como descriptor) fuera de un
+    subárbol `_evidencia_interna` es una fuga de la interfaz cualitativa."""
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k == EVIDENCIA_KEY:
+                if NO_VERBALIZABLE_KEY not in v:
+                    errores.append(f"{ruta}.{k}: falta el marcador '{NO_VERBALIZABLE_KEY}'")
+                continue  # el contenido de _evidencia_interna SÍ puede llevar números
+            if isinstance(v, bool) or isinstance(v, (int, float)):
+                errores.append(f"{ruta}.{k}: valor numérico/booleano fuera de '{EVIDENCIA_KEY}' ({v!r})")
+            else:
+                _chequea_sin_numeros_fuera_de_evidencia(v, f"{ruta}.{k}", errores)
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            if isinstance(v, bool) or isinstance(v, (int, float)):
+                errores.append(f"{ruta}[{i}]: valor numérico/booleano fuera de '{EVIDENCIA_KEY}' ({v!r})")
+            else:
+                _chequea_sin_numeros_fuera_de_evidencia(v, f"{ruta}[{i}]", errores)
+
+
 def _chequea_estructura(data, errores):
     creencias = data.get("creencias", {})
     estructura = data.get("estructura_experiencia", {})
-    for dim, requeridos in REQUERIDOS_POR_DIMENSION.items():
-        banda = creencias.get(dim)
-        if banda is None:
+
+    for dim in DIMENSIONES_ESPERADAS:
+        if dim not in creencias:
             errores.append(f"falta la dimensión '{dim}' en creencias")
             continue
-        if banda == "ausente":
-            if dim in estructura:
-                errores.append(f"'{dim}' está ausente pero tiene bloque en estructura_experiencia "
-                                "(no debería narrarse estructura para una banda ausente)")
-            continue
-        bloque = estructura.get(dim)
-        if bloque is None:
-            errores.append(f"'{dim}' está en banda '{banda}' pero falta su bloque en estructura_experiencia")
-            continue
-        faltan = [r for r in requeridos if r not in bloque]
-        if faltan:
-            errores.append(f"'{dim}' (banda {banda}): faltan elementos estructurales {faltan}")
+        if dim not in estructura:
+            errores.append(f"'{dim}' no tiene bloque en estructura_experiencia "
+                            "(las dimensiones sanas también se declaran, no se omiten)")
 
-    # sesgo_valorativo no tiene bloque en estructura_experiencia (va aparte,
-    # en hechos_brutos_vs_sesgo, y solo para T3/T5 según el encargo)
+    # sesgo_valorativo, cuando está activo, exige además el par hechos/sesgo
+    # — pero SOLO en T3/T5 (según el encargo original)
     banda_sesgo = creencias.get("sesgo_valorativo")
     par = data.get("hechos_brutos_vs_sesgo")
     if banda_sesgo not in (None, "ausente"):
@@ -95,9 +118,15 @@ def _chequea_estructura(data, errores):
     if "forma" not in patron:
         errores.append("patron_temporal sin 'forma'")
     elif patron["forma"] == "bloque":
-        for campo in ("inicio_periodo_adverso", "fin_periodo_adverso", "paso_de_medicion"):
+        for campo in ("duracion_periodo_adverso", "tiempo_desde_fin_de_adversidad_hasta_medicion"):
             if campo not in patron:
-                errores.append(f"patron_temporal forma=bloque sin '{campo}'")
+                errores.append(f"patron_temporal forma=bloque sin '{campo}' (tiempo humano)")
+        # y los campos EN PASOS no deben aparecer fuera de _evidencia_interna
+        for campo in ("inicio_periodo_adverso", "fin_periodo_adverso", "paso_de_medicion",
+                      "inicio_periodo_adverso_paso", "fin_periodo_adverso_paso"):
+            if campo in patron:
+                errores.append(f"patron_temporal expone '{campo}' (pasos de simulación) "
+                                f"fuera de '{EVIDENCIA_KEY}'")
 
 
 def valida_archivo(path):
@@ -106,6 +135,7 @@ def valida_archivo(path):
     errores = []
     _chequea_lexico(data, errores)
     _chequea_estructura(data, errores)
+    _chequea_sin_numeros_fuera_de_evidencia(data, data.get("id", "?"), errores)
     return errores
 
 

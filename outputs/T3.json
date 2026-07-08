@@ -9,43 +9,87 @@
   },
   "estructura_experiencia": {
     "control": {
-      "esfuerzo_repetido": {
-        "n_intentos_en_periodo_adverso": 56
-      },
-      "desconexion_esfuerzo_resultado": {
-        "tasa_exito_pese_a_intentar_en_periodo_adverso": 0.0
-      },
-      "creencia_generalizada": {
-        "por_dominio_final": [
+      "creencia": "expectativa_negativa_por_defecto",
+      "esfuerzo": "selectivo_elige_donde_intentar",
+      "conexion_esfuerzo_resultado": "desconectada",
+      "generalizacion": "generalizado_a_todas_las_areas",
+      "actividad_canal_instrumental": "retirada",
+      "_evidencia_interna": {
+        "no_verbalizable": true,
+        "n_intentos_periodo_adverso": 56,
+        "tasa_exito_pese_a_intentar_periodo_adverso": 0.0,
+        "tasa_intento_instrumental_basal": 0.98,
+        "tasa_intento_instrumental_medicion": 0.24,
+        "razon_tasa_medicion_sobre_basal": 0.24489795918367346,
+        "C_por_dominio_en_medicion": [
           0.34,
           0.217,
           0.24
-        ],
-        "generalizado": true
+        ]
+      }
+    },
+    "recompensa": {
+      "disponibilidad": "intacta",
+      "valoracion": "intacta",
+      "sostenido_por": "el_interes_se_mantiene_sin_necesitar_mas_esfuerzo",
+      "actividad_canal_consumatorio": "mantenida",
+      "_evidencia_interna": {
+        "no_verbalizable": true,
+        "tasa_busqueda_basal": 0.975,
+        "tasa_busqueda_medicion": 0.97,
+        "razon_tasa_medicion_sobre_basal": 0.9948717948717949,
+        "R_final": 0.792
+      }
+    },
+    "sesgo_valorativo": {
+      "lectura": "exitos_descontados_sistematicamente",
+      "_evidencia_interna": {
+        "no_verbalizable": true,
+        "banda": "moderada"
+      }
+    },
+    "bucle_autofocalizado": {
+      "dinamica": "sin_bucle_autofocalizado",
+      "hueco_de_accion": "se_resuelve_sin_rumiar",
+      "_evidencia_interna": {
+        "no_verbalizable": true,
+        "fraccion_pasos_sin_actuar_periodo_posterior": 0.112,
+        "delta_control_medio_por_paso_en_hueco": 0.0
       }
     }
   },
   "patron_temporal": {
     "forma": "bloque",
-    "inicio_periodo_adverso": 200,
-    "fin_periodo_adverso": 399,
-    "paso_de_medicion": [
-      800,
-      999
-    ],
+    "duracion_periodo_adverso": "unos 7 meses",
+    "tiempo_desde_fin_de_adversidad_hasta_medicion": "un año y medio",
     "estado_recuperacion": {
       "control": "moderada",
       "recompensa": "ausente"
+    },
+    "asimetria": "la_recompensa_se_normalizo_antes_que_el_control",
+    "_evidencia_interna": {
+      "no_verbalizable": true,
+      "convencion": "1 paso de simulación = 1 día",
+      "inicio_periodo_adverso_paso": 200,
+      "fin_periodo_adverso_paso": 399,
+      "paso_de_medicion": [
+        800,
+        999
+      ]
     }
   },
   "hechos_brutos_vs_sesgo": {
     "hechos_brutos": {
-      "n_intentos_evaluados": 48,
-      "n_exitos_objetivos": 41,
-      "tasa_exito_objetiva": 0.854
+      "frecuencia_objetiva": "predominan_los_exitos"
     },
     "sesgo": {
-      "banda": "moderada",
+      "lectura": "exitos_descontados_sistematicamente"
+    },
+    "_evidencia_interna": {
+      "no_verbalizable": true,
+      "n_intentos_evaluados": 48,
+      "n_exitos_objetivos": 41,
+      "tasa_exito_objetiva": 0.854,
       "descuento_medio_sobre_exitos_objetivos": 0.478,
       "n_exitos_objetivos_invertidos_por_el_sesgo": 0
     }

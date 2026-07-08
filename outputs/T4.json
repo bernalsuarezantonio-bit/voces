@@ -8,29 +8,71 @@
     "bucle_autofocalizado": "moderada"
   },
   "estructura_experiencia": {
+    "control": {
+      "creencia": "conexion_esfuerzo_resultado_intacta",
+      "sostenido_por": "los_reveses_se_atribuyen_a_causas_puntuales_y_externas",
+      "actividad_canal_instrumental": "mantenida",
+      "_evidencia_interna": {
+        "no_verbalizable": true,
+        "n_intentos_periodo_adverso": 53,
+        "tasa_exito_pese_a_intentar_periodo_adverso": 0.0,
+        "tasa_intento_instrumental_basal": 0.98,
+        "tasa_intento_instrumental_medicion": 0.955,
+        "razon_tasa_medicion_sobre_basal": 0.9744897959183674,
+        "C_por_dominio_en_medicion": [
+          0.741,
+          0.889,
+          0.784
+        ]
+      }
+    },
+    "recompensa": {
+      "disponibilidad": "intacta",
+      "valoracion": "intacta",
+      "sostenido_por": "el_interes_se_mantiene_sin_necesitar_mas_esfuerzo",
+      "actividad_canal_consumatorio": "mantenida",
+      "_evidencia_interna": {
+        "no_verbalizable": true,
+        "tasa_busqueda_basal": 0.975,
+        "tasa_busqueda_medicion": 0.935,
+        "razon_tasa_medicion_sobre_basal": 0.958974358974359,
+        "R_final": 0.787
+      }
+    },
+    "sesgo_valorativo": {
+      "lectura": "acorde_a_los_hechos",
+      "_evidencia_interna": {
+        "no_verbalizable": true,
+        "banda": "ausente"
+      }
+    },
     "bucle_autofocalizado": {
-      "huecos_de_accion": {
-        "fraccion_pasos_sin_actuar_periodo_posterior": 0.091
-      },
-      "erosion_en_el_hueco": {
-        "delta_control_medio_por_paso": -0.000756
-      },
-      "foco": {
-        "afecta_control_no_afecta_recompensa": true
+      "dinamica": "recursividad_marcada_en_los_huecos_de_accion",
+      "foco": "afecta_el_control_no_la_recompensa",
+      "_evidencia_interna": {
+        "no_verbalizable": true,
+        "fraccion_pasos_sin_actuar_periodo_posterior": 0.091,
+        "delta_control_medio_por_paso_en_hueco": -0.000756
       }
     }
   },
   "patron_temporal": {
     "forma": "bloque",
-    "inicio_periodo_adverso": 200,
-    "fin_periodo_adverso": 399,
-    "paso_de_medicion": [
-      800,
-      999
-    ],
+    "duracion_periodo_adverso": "unos 7 meses",
+    "tiempo_desde_fin_de_adversidad_hasta_medicion": "un año y medio",
     "estado_recuperacion": {
       "control": "ausente",
       "recompensa": "ausente"
+    },
+    "_evidencia_interna": {
+      "no_verbalizable": true,
+      "convencion": "1 paso de simulación = 1 día",
+      "inicio_periodo_adverso_paso": 200,
+      "fin_periodo_adverso_paso": 399,
+      "paso_de_medicion": [
+        800,
+        999
+      ]
     }
   }
 }
