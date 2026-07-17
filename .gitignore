@@ -9,3 +9,6 @@ outputs/voces_B/
 
 # artefactos de análisis (regenerables desde el extractor congelado)
 outputs/lingsign/
+
+# cruft de macOS
+.DS_Store
